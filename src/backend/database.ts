@@ -93,7 +93,12 @@ export async function getPool() {
     activePool = candidatePool;
     return activePool;
   } catch (err: any) {
-    console.log('[Database] Active Engine: Embedded PostgreSQL (Dev/Preview)');
+    if (process.env.NODE_ENV === 'production') {
+      await candidatePool.end().catch(() => undefined);
+      console.error('[Database] PostgreSQL connection failed in production. Refusing to use a temporary in-memory database.', err?.message || err);
+      throw new Error('Production PostgreSQL connection failed. Configure DATABASE_URL and DATABASE_SSL in the hosting environment.');
+    }
+    console.log('[Database] Active Engine: Embedded PostgreSQL (Development only)');
     isInMemoryFallback = true;
     activePool = createInMemoryPool();
     return activePool;

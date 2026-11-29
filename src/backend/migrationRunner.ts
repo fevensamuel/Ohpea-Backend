@@ -17,6 +17,7 @@ import * as m14 from '../../migrations/20261112000014_add_full_registration_fiel
 import * as m15 from '../../migrations/20261113000015_add_demo_flags.js';
 import * as m16 from '../../migrations/20261114000016_add_missing_registration_fields.js';
 import * as m17 from '../../migrations/20261115000017_add_official_registration_details.js';
+import * as m18 from '../../migrations/20261116000018_align_legacy_production_schema.js';
 
 export const allMigrations = [
   { name: '20261107000001_add_slug_to_programs', up: m1.up, down: m1.down },
@@ -36,6 +37,7 @@ export const allMigrations = [
   { name: '20261113000015_add_demo_flags', up: m15.up, down: m15.down },
   { name: '20261114000016_add_missing_registration_fields', up: m16.up, down: m16.down },
   { name: '20261115000017_add_official_registration_details', up: m17.up, down: m17.down },
+  { name: '20261116000018_align_legacy_production_schema', up: m18.up, down: m18.down },
 ];
 
 /**
@@ -69,8 +71,12 @@ export async function runAllMigrations(pool: Pool | any): Promise<void> {
       await pool.query('INSERT INTO _migrations (name) VALUES ($1)', [migration.name]);
       console.log(`[Migrations] ✓ Applied: ${migration.name}`);
     } catch (err: any) {
-      // Schema upgrades in database.ts are idempotent, so a failed migration must not stop the server.
       console.warn(`[Migrations] Notice on ${migration.name}:`, err.message);
+      // The production compatibility migration is required by the live public/admin queries.
+      // Do not start serving traffic against a partially upgraded production schema.
+      if (process.env.NODE_ENV === 'production' && migration.name === '20261116000018_align_legacy_production_schema') {
+        throw err;
+      }
     }
   }
 
