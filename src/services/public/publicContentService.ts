@@ -67,7 +67,7 @@ export async function getPublicRegionsWithWoredas() {
 export async function submitPublicContact(data: {
   fullName: string;
   email: string;
-  phone: string;
+  phone?: string;
   subject: string;
   message: string;
 }) {
@@ -75,7 +75,7 @@ export async function submitPublicContact(data: {
   await query(
     `INSERT INTO contact_messages (id, name, full_name, email, phone, subject, message, status, source, created_at)
      VALUES ($1, $2, $2, $3, $4, $5, $6, 'new', 'public_website', NOW())`,
-    [id, data.fullName.trim(), data.email.trim(), data.phone.trim(), data.subject.trim(), data.message.trim()]
+    [id, data.fullName.trim(), data.email.trim(), (data.phone || '').trim(), data.subject.trim(), data.message.trim()]
   );
   return { id };
 }
@@ -96,6 +96,12 @@ export async function subscribePublicNewsletter(data: {
       `INSERT INTO newsletter_subscribers (id, name, email, language, is_active, created_at)
        VALUES ($1, $2, $3, $4, true, NOW())`,
       [id, cleanName, cleanEmail, cleanLang]
+    );
+  } else {
+    // Re-subscribing an existing email should reactivate its existing admin record.
+    await query(
+      `UPDATE newsletter_subscribers SET name = COALESCE($1, name), language = COALESCE($2, language), is_active = true WHERE email = $3`,
+      [cleanName, cleanLang, cleanEmail]
     );
   }
 }

@@ -55,6 +55,16 @@ const auth = [authenticateJWT, loadAdminContext, requirePasswordChanged];
 /* helpers                                                             */
 /* ------------------------------------------------------------------ */
 
+
+function requiredCoreTranslations(value: unknown, label: string): Record<string, string> {
+  const v = toI18n(value);
+  const errors: Record<string, string> = {};
+  for (const lang of ['en', 'om', 'am'] as const) {
+    if (!v[lang]?.trim()) errors[`${label}.${lang}`] = `${label} is required in ${lang.toUpperCase()}`;
+  }
+  return errors;
+}
+
 function fail(res: Response, status: number, error: string, fields?: Record<string, string>) {
   return res.status(status).json({ success: false, error, ...(fields ? { fields } : {}) });
 }
@@ -163,7 +173,8 @@ function announcementColumns(b: any) {
 adminContentRouter.post('/admin/announcements', auth, requirePermission('announcements'), async (req: Request, res: Response) => {
   const b = req.body || {};
   const title = toI18n(b.title);
-  if (!title.en && !title.om && !title.am) return fail(res, 400, 'A title is required', { title: 'Title is required' });
+  const translationErrors = { ...requiredCoreTranslations(b.title, 'title'), ...requiredCoreTranslations(b.body, 'body') };
+  if (Object.keys(translationErrors).length) return fail(res, 400, 'English, Afaan Oromoo and Amharic title and description are required', translationErrors);
 
   const cols = announcementColumns(b);
   const status = cols.status || 'draft';
@@ -204,6 +215,11 @@ adminContentRouter.post('/admin/announcements', auth, requirePermission('announc
 
 adminContentRouter.put('/admin/announcements/:id', auth, requirePermission('announcements'), async (req: Request, res: Response) => {
   const b = req.body || {};
+  const translationErrors = {
+    ...(b.title !== undefined ? requiredCoreTranslations(b.title, 'title') : {}),
+    ...(b.body !== undefined ? requiredCoreTranslations(b.body, 'body') : {}),
+  };
+  if (Object.keys(translationErrors).length) return fail(res, 400, 'English, Afaan Oromoo and Amharic title and description are required', translationErrors);
   const cols: Record<string, any> = { ...announcementColumns(b), updated_at: new Date().toISOString() };
   if (cols.status === 'published') {
     const cur = await query('SELECT published_at FROM announcements WHERE id = $1', [req.params.id]);
@@ -252,8 +268,9 @@ adminContentRouter.get('/admin/programs', auth, requirePermission('programs'), a
 adminContentRouter.post('/admin/programs', auth, requirePermission('programs'), async (req: Request, res: Response) => {
   const b = req.body || {};
   const title = toI18n(b.title);
-  if (!title.en && !title.om && !title.am) return fail(res, 400, 'A title is required', { title: 'Title is required' });
   const description = toI18n(b.description ?? b.summary);
+  const translationErrors = { ...requiredCoreTranslations(b.title, 'title'), ...requiredCoreTranslations(b.description ?? b.summary, 'description') };
+  if (Object.keys(translationErrors).length) return fail(res, 400, 'English, Afaan Oromoo and Amharic title and description are required', translationErrors);
   const body = b.body !== undefined ? toI18n(b.body) : description;
   const id = crypto.randomUUID();
   const slug = await uniqueSlug('programs', slugify(str(b.code) || title.en || title.om, 'program'));
@@ -269,6 +286,11 @@ adminContentRouter.post('/admin/programs', auth, requirePermission('programs'), 
 
 adminContentRouter.put('/admin/programs/:id', auth, requirePermission('programs'), async (req: Request, res: Response) => {
   const b = req.body || {};
+  const translationErrors = {
+    ...(b.title !== undefined ? requiredCoreTranslations(b.title, 'title') : {}),
+    ...(b.description !== undefined || b.summary !== undefined ? requiredCoreTranslations(b.description ?? b.summary, 'description') : {}),
+  };
+  if (Object.keys(translationErrors).length) return fail(res, 400, 'English, Afaan Oromoo and Amharic title and description are required', translationErrors);
   const cols: Record<string, any> = {
     icon: b.icon !== undefined ? str(b.icon) || 'Layers' : undefined,
     title: b.title !== undefined ? JSON.stringify(toI18n(b.title)) : undefined,
@@ -303,7 +325,8 @@ adminContentRouter.get('/admin/objectives', auth, requirePermission('programs'),
 adminContentRouter.post('/admin/objectives', auth, requirePermission('programs'), async (req: Request, res: Response) => {
   const b = req.body || {};
   const title = toI18n(b.title);
-  if (!title.en && !title.om && !title.am) return fail(res, 400, 'A title is required', { title: 'Title is required' });
+  const translationErrors = { ...requiredCoreTranslations(b.title, 'title'), ...requiredCoreTranslations(b.description, 'description') };
+  if (Object.keys(translationErrors).length) return fail(res, 400, 'English, Afaan Oromoo and Amharic title and description are required', translationErrors);
   const id = crypto.randomUUID();
   const ins = await query(
     `INSERT INTO objectives (id, kind, title, description, sort_order) VALUES ($1,$2,$3,$4,$5) RETURNING *`,
@@ -315,6 +338,11 @@ adminContentRouter.post('/admin/objectives', auth, requirePermission('programs')
 
 adminContentRouter.put('/admin/objectives/:id', auth, requirePermission('programs'), async (req: Request, res: Response) => {
   const b = req.body || {};
+  const translationErrors = {
+    ...(b.title !== undefined ? requiredCoreTranslations(b.title, 'title') : {}),
+    ...(b.description !== undefined ? requiredCoreTranslations(b.description, 'description') : {}),
+  };
+  if (Object.keys(translationErrors).length) return fail(res, 400, 'English, Afaan Oromoo and Amharic title and description are required', translationErrors);
   const updated = await updateById('objectives', req.params.id, {
     kind: b.category !== undefined || b.kind !== undefined ? objectiveCategoryToKind(b.category ?? b.kind) : undefined,
     title: b.title !== undefined ? JSON.stringify(toI18n(b.title)) : undefined,

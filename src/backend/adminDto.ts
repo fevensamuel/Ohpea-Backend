@@ -11,11 +11,9 @@
 import type { Request } from 'express';
 import { query } from './database.js';
 
-export type Lang = 'en' | 'om' | 'am';
+export type Lang = 'en' | 'om' | 'am' | 'ar' | 'fr';
 export interface I18n {
-  en: string;
-  om: string;
-  am: string;
+  en: string; om: string; am: string; ar?: string; fr?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -49,6 +47,8 @@ export function toI18n(value: unknown): I18n {
       en: String(v.en ?? ''),
       om: String(v.om ?? ''),
       am: String(v.am ?? ''),
+      ar: String(v.ar ?? ''),
+      fr: String(v.fr ?? ''),
     };
   }
   return { en: String(v), om: '', am: '' };

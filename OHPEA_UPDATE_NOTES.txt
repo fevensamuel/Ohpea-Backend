@@ -1,0 +1,11 @@
+OHPEA Backend API - Update Notes
+
+Changes:
+- Accepts optional phone numbers on the public contact endpoint and stores an empty value when no phone is supplied, matching the website form.
+- Preserves optional Arabic and French values in JSON translation objects.
+- Validates English, Afaan Oromoo and Amharic as required for objective/program/announcement title and description content; Arabic and French remain optional.
+- Re-subscribing an existing newsletter email reactivates its existing subscriber record and refreshes provided name/language.
+- Newsletter language accepts en, om, am, ar and fr.
+
+Deploy API changes and restart the service. No new database migration was added for these changes.
+A full production build and live database test were not completed in this environment.

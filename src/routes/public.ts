@@ -456,9 +456,6 @@ publicRouter.post('/contact', async (req: Request, res: Response) => {
     if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       fields.email = 'Valid email is required';
     }
-    if (!phone || typeof phone !== 'string' || phone.trim().length === 0) {
-      fields.phone = 'Phone number is required';
-    }
     if (!subject || typeof subject !== 'string' || subject.trim().length === 0) {
       fields.subject = 'Subject is required';
     }
@@ -470,7 +467,7 @@ publicRouter.post('/contact', async (req: Request, res: Response) => {
       return fail(res, 'Validation failed', 400, fields);
     }
 
-    await submitPublicContact({ fullName, email, phone, subject, message });
+    await submitPublicContact({ fullName, email, phone: typeof phone === 'string' ? phone : '', subject, message });
     return success(res, { message: 'Message received' });
   } catch (err: any) {
     return fail(res, err.message, 500);
@@ -486,8 +483,8 @@ publicRouter.post('/newsletter', async (req: Request, res: Response) => {
     if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       fields.email = 'Valid email is required';
     }
-    if (language !== undefined && language !== null && !['en', 'om', 'am'].includes(language)) {
-      fields.language = 'Language must be one of: en, om, am';
+    if (language !== undefined && language !== null && !['en', 'om', 'am', 'ar', 'fr'].includes(language)) {
+      fields.language = 'Language must be one of: en, om, am, ar, fr';
     }
 
     if (Object.keys(fields).length > 0) {

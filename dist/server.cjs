@@ -2404,7 +2404,9 @@ function toI18n(value) {
     return {
       en: String(v.en ?? ""),
       om: String(v.om ?? ""),
-      am: String(v.am ?? "")
+      am: String(v.am ?? ""),
+      ar: String(v.ar ?? ""),
+      fr: String(v.fr ?? "")
     };
   }
   return { en: String(v), om: "", am: "" };
@@ -2855,6 +2857,14 @@ function toRecentActivityDto(row) {
 // src/backend/adminContentRoutes.ts
 var adminContentRouter = createAsyncRouter();
 var auth = [authenticateJWT, loadAdminContext, requirePasswordChanged];
+function requiredCoreTranslations(value, label) {
+  const v = toI18n(value);
+  const errors = {};
+  for (const lang of ["en", "om", "am"]) {
+    if (!v[lang]?.trim()) errors[`${label}.${lang}`] = `${label} is required in ${lang.toUpperCase()}`;
+  }
+  return errors;
+}
 function fail(res, status, error, fields) {
   return res.status(status).json({ success: false, error, ...fields ? { fields } : {} });
 }
@@ -2944,7 +2954,8 @@ function announcementColumns(b) {
 adminContentRouter.post("/admin/announcements", auth, requirePermission("announcements"), async (req, res) => {
   const b = req.body || {};
   const title = toI18n(b.title);
-  if (!title.en && !title.om && !title.am) return fail(res, 400, "A title is required", { title: "Title is required" });
+  const translationErrors = { ...requiredCoreTranslations(b.title, "title"), ...requiredCoreTranslations(b.body, "body") };
+  if (Object.keys(translationErrors).length) return fail(res, 400, "English, Afaan Oromoo and Amharic title and description are required", translationErrors);
   const cols = announcementColumns(b);
   const status = cols.status || "draft";
   const id = import_crypto2.default.randomUUID();
@@ -2982,6 +2993,11 @@ adminContentRouter.post("/admin/announcements", auth, requirePermission("announc
 });
 adminContentRouter.put("/admin/announcements/:id", auth, requirePermission("announcements"), async (req, res) => {
   const b = req.body || {};
+  const translationErrors = {
+    ...b.title !== void 0 ? requiredCoreTranslations(b.title, "title") : {},
+    ...b.body !== void 0 ? requiredCoreTranslations(b.body, "body") : {}
+  };
+  if (Object.keys(translationErrors).length) return fail(res, 400, "English, Afaan Oromoo and Amharic title and description are required", translationErrors);
   const cols = { ...announcementColumns(b), updated_at: (/* @__PURE__ */ new Date()).toISOString() };
   if (cols.status === "published") {
     const cur = await query("SELECT published_at FROM announcements WHERE id = $1", [req.params.id]);
@@ -3021,8 +3037,9 @@ adminContentRouter.get("/admin/programs", auth, requirePermission("programs"), a
 adminContentRouter.post("/admin/programs", auth, requirePermission("programs"), async (req, res) => {
   const b = req.body || {};
   const title = toI18n(b.title);
-  if (!title.en && !title.om && !title.am) return fail(res, 400, "A title is required", { title: "Title is required" });
   const description = toI18n(b.description ?? b.summary);
+  const translationErrors = { ...requiredCoreTranslations(b.title, "title"), ...requiredCoreTranslations(b.description ?? b.summary, "description") };
+  if (Object.keys(translationErrors).length) return fail(res, 400, "English, Afaan Oromoo and Amharic title and description are required", translationErrors);
   const body = b.body !== void 0 ? toI18n(b.body) : description;
   const id = import_crypto2.default.randomUUID();
   const slug = await uniqueSlug("programs", slugify(str(b.code) || title.en || title.om, "program"));
@@ -3036,6 +3053,11 @@ adminContentRouter.post("/admin/programs", auth, requirePermission("programs"), 
 });
 adminContentRouter.put("/admin/programs/:id", auth, requirePermission("programs"), async (req, res) => {
   const b = req.body || {};
+  const translationErrors = {
+    ...b.title !== void 0 ? requiredCoreTranslations(b.title, "title") : {},
+    ...b.description !== void 0 || b.summary !== void 0 ? requiredCoreTranslations(b.description ?? b.summary, "description") : {}
+  };
+  if (Object.keys(translationErrors).length) return fail(res, 400, "English, Afaan Oromoo and Amharic title and description are required", translationErrors);
   const cols = {
     icon: b.icon !== void 0 ? str(b.icon) || "Layers" : void 0,
     title: b.title !== void 0 ? JSON.stringify(toI18n(b.title)) : void 0,
@@ -3063,7 +3085,8 @@ adminContentRouter.get("/admin/objectives", auth, requirePermission("programs"),
 adminContentRouter.post("/admin/objectives", auth, requirePermission("programs"), async (req, res) => {
   const b = req.body || {};
   const title = toI18n(b.title);
-  if (!title.en && !title.om && !title.am) return fail(res, 400, "A title is required", { title: "Title is required" });
+  const translationErrors = { ...requiredCoreTranslations(b.title, "title"), ...requiredCoreTranslations(b.description, "description") };
+  if (Object.keys(translationErrors).length) return fail(res, 400, "English, Afaan Oromoo and Amharic title and description are required", translationErrors);
   const id = import_crypto2.default.randomUUID();
   const ins = await query(
     `INSERT INTO objectives (id, kind, title, description, sort_order) VALUES ($1,$2,$3,$4,$5) RETURNING *`,
@@ -3074,6 +3097,11 @@ adminContentRouter.post("/admin/objectives", auth, requirePermission("programs")
 });
 adminContentRouter.put("/admin/objectives/:id", auth, requirePermission("programs"), async (req, res) => {
   const b = req.body || {};
+  const translationErrors = {
+    ...b.title !== void 0 ? requiredCoreTranslations(b.title, "title") : {},
+    ...b.description !== void 0 ? requiredCoreTranslations(b.description, "description") : {}
+  };
+  if (Object.keys(translationErrors).length) return fail(res, 400, "English, Afaan Oromoo and Amharic title and description are required", translationErrors);
   const updated = await updateById("objectives", req.params.id, {
     kind: b.category !== void 0 || b.kind !== void 0 ? objectiveCategoryToKind(b.category ?? b.kind) : void 0,
     title: b.title !== void 0 ? JSON.stringify(toI18n(b.title)) : void 0,
@@ -5818,7 +5846,7 @@ async function submitPublicContact(data) {
   await query(
     `INSERT INTO contact_messages (id, name, full_name, email, phone, subject, message, status, source, created_at)
      VALUES ($1, $2, $2, $3, $4, $5, $6, 'new', 'public_website', NOW())`,
-    [id, data.fullName.trim(), data.email.trim(), data.phone.trim(), data.subject.trim(), data.message.trim()]
+    [id, data.fullName.trim(), data.email.trim(), (data.phone || "").trim(), data.subject.trim(), data.message.trim()]
   );
   return { id };
 }
@@ -5833,6 +5861,11 @@ async function subscribePublicNewsletter(data) {
       `INSERT INTO newsletter_subscribers (id, name, email, language, is_active, created_at)
        VALUES ($1, $2, $3, $4, true, NOW())`,
       [id, cleanName, cleanEmail, cleanLang]
+    );
+  } else {
+    await query(
+      `UPDATE newsletter_subscribers SET name = COALESCE($1, name), language = COALESCE($2, language), is_active = true WHERE email = $3`,
+      [cleanName, cleanLang, cleanEmail]
     );
   }
 }
@@ -6192,9 +6225,6 @@ publicRouter.post("/contact", async (req, res) => {
     if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       fields.email = "Valid email is required";
     }
-    if (!phone || typeof phone !== "string" || phone.trim().length === 0) {
-      fields.phone = "Phone number is required";
-    }
     if (!subject || typeof subject !== "string" || subject.trim().length === 0) {
       fields.subject = "Subject is required";
     }
@@ -6204,7 +6234,7 @@ publicRouter.post("/contact", async (req, res) => {
     if (Object.keys(fields).length > 0) {
       return fail2(res, "Validation failed", 400, fields);
     }
-    await submitPublicContact({ fullName, email, phone, subject, message });
+    await submitPublicContact({ fullName, email, phone: typeof phone === "string" ? phone : "", subject, message });
     return success(res, { message: "Message received" });
   } catch (err) {
     return fail2(res, err.message, 500);
@@ -6217,8 +6247,8 @@ publicRouter.post("/newsletter", async (req, res) => {
     if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       fields.email = "Valid email is required";
     }
-    if (language !== void 0 && language !== null && !["en", "om", "am"].includes(language)) {
-      fields.language = "Language must be one of: en, om, am";
+    if (language !== void 0 && language !== null && !["en", "om", "am", "ar", "fr"].includes(language)) {
+      fields.language = "Language must be one of: en, om, am, ar, fr";
     }
     if (Object.keys(fields).length > 0) {
       return fail2(res, "Validation failed", 400, fields);
