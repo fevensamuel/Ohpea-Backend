@@ -400,7 +400,7 @@ export const openApiSpec = {
                   gender: { type: 'string', enum: ['male', 'female', 'unspecified'] },
                   membershipCategory: {
                     type: 'string',
-                    enum: ['Professional', 'Entrepreneur', 'Corporate', 'Associate'],
+                    enum: ['Professional', 'Entrepreneur', 'Corporate', 'Associate', 'Student'],
                   },
                   dateOfBirth: { type: 'string', format: 'date' },
                   nationality: { type: 'string' },

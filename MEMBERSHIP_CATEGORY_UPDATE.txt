@@ -1,0 +1,70 @@
+OHPEA MEMBERSHIP CATEGORY UPDATE
+================================
+
+Updated category options
+------------------------
+- Professional: Hospitality Professional
+- Entrepreneur: Hospitality Entrepreneur / Business Owner
+- Corporate: Corporate / Institutional Member
+- Associate: Associate Member
+- Student: Student Membership
+
+Official fee schedule alignment
+--------------------------------
+The attached OHPEA form (page 3, Section 9) groups Associate / Student Member
+under the same published fee: ETB 200 one-time registration + ETB 500 annual
+subscription = ETB 700 total. The website now displays Associate and Student
+as separate selectable categories but applies that same fee to both.
+
+The form lists Hospitality Entrepreneur / Business Owner at ETB 1,000
+registration + ETB 3,000 annual = ETB 4,000 total. The other published fees
+remain unchanged.
+
+Files changed
+-------------
+Public website:
+- src/pages/Register.tsx
+- src/pages/Membership.tsx
+- src/i18n/locales/en.json
+- src/i18n/locales/om.json
+- src/i18n/locales/am.json
+- src/i18n/locales/ar.json
+- src/i18n/locales/fr.json
+
+Admin portal:
+- src/pages/members/MemberCreate.tsx
+- src/pages/members/MemberEdit.tsx
+- src/pages/members/PendingRegistrations.tsx
+- src/components/modals/MemberDetailModal.tsx
+- src/components/members/RegistrationSubmissionDetails.tsx
+- src/lib/membership.ts (new)
+
+Backend API:
+- src/services/public/registrationService.ts
+- src/backend/swagger.ts
+
+Deployment
+----------
+1. Keep a backup of the current website, admin portal, and API folders.
+2. Deploy the updated backend-api project and restart the API. No database
+   migration is required: membership_category is already stored as TEXT; this
+   update adds Student to the API's allowed category values.
+3. Deploy the updated public-website project.
+4. Deploy the updated admin-portal project.
+5. Test one Student registration and one Hospitality Entrepreneur registration.
+   Confirm both appear with their full category labels in Pending Registrations
+   and in the member detail/edit screens.
+
+Configuration and secrets
+-------------------------
+.env files are intentionally excluded from these ZIPs. Keep your existing
+local/production .env files and do not overwrite them. No API keys, database
+passwords, JWT secrets, or other secrets are included.
+
+Verification
+------------
+Modified TypeScript/TSX files passed TypeScript transpile syntax checks, and
+all five locale JSON files parsed successfully with matching translation keys.
+A full npm install/build was not completed in this environment because npm ci
+exceeded the available time. Please run npm ci and npm run build in each project
+before deploying.

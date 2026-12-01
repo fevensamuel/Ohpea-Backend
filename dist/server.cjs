@@ -4424,7 +4424,7 @@ function toList(value) {
   }
   return raw.split(",").map((x) => x.trim()).filter(Boolean);
 }
-var ALLOWED_CATEGORIES = ["Professional", "Entrepreneur", "Corporate", "Associate"];
+var ALLOWED_CATEGORIES = ["Professional", "Entrepreneur", "Corporate", "Associate", "Student"];
 var ALLOWED_ID_TYPES = ["fayda", "passport", "kebele", "driver"];
 var ALLOWED_MIMES = ["application/pdf", "image/jpeg", "image/png", "image/jpg"];
 function isPhoneOtpRequired() {
@@ -6831,7 +6831,7 @@ var openApiSpec = {
                   gender: { type: "string", enum: ["male", "female", "unspecified"] },
                   membershipCategory: {
                     type: "string",
-                    enum: ["Professional", "Entrepreneur", "Corporate", "Associate"]
+                    enum: ["Professional", "Entrepreneur", "Corporate", "Associate", "Student"]
                   },
                   dateOfBirth: { type: "string", format: "date" },
                   nationality: { type: "string" },

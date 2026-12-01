@@ -56,7 +56,7 @@ function toList(value: unknown): string[] {
   return raw.split(',').map((x) => x.trim()).filter(Boolean);
 }
 
-const ALLOWED_CATEGORIES = ['Professional', 'Entrepreneur', 'Corporate', 'Associate'];
+const ALLOWED_CATEGORIES = ['Professional', 'Entrepreneur', 'Corporate', 'Associate', 'Student'];
 const ALLOWED_ID_TYPES = ['fayda', 'passport', 'kebele', 'driver'];
 const ALLOWED_MIMES = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
 
