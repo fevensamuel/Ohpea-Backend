@@ -1,5 +1,5 @@
 /**
- * Comprehensive OpenAPI 3.0.3 Specification for OPHEA System
+ * Comprehensive OpenAPI 3.0.3 Specification for OHPEA System
  * Covers every endpoint across Public, Auth, Admin Members, Payments, Dashboard, Content, SMS, Users, and Audit.
  */
 
@@ -82,7 +82,7 @@ export const openApiSpec = {
               id: { type: 'string', example: '9a21b4fe-...' },
               username: { type: 'string', example: 'superadmin' },
               email: { type: 'string', example: 'admin@ophea.org' },
-              fullName: { type: 'string', example: 'OPHEA Central Administrator' },
+              fullName: { type: 'string', example: 'OHPEA Central Administrator' },
               role: { type: 'string', enum: ['SuperAdmin', 'RegionalAdmin', 'Finance', 'Editor'], example: 'SuperAdmin' },
               permissions: { type: 'array', items: { type: 'string' } },
               regionId: { type: 'string', nullable: true },
@@ -147,7 +147,7 @@ export const openApiSpec = {
         required: ['name', 'message'],
         properties: {
           name: { type: 'string', example: 'Annual General Meeting Invitation' },
-          message: { type: 'string', example: 'Dear {{fullName}}, your OPHEA member number is {{memberNo}}. Please attend the upcoming summit.' },
+          message: { type: 'string', example: 'Dear {{fullName}}, your OHPEA member number is {{memberNo}}. Please attend the upcoming summit.' },
           audienceFilter: {
             type: 'object',
             properties: {

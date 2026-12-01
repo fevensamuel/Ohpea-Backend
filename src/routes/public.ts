@@ -1,5 +1,5 @@
 /**
- * Public Unauthenticated Router for OPHEA Website
+ * Public Unauthenticated Router for OHPEA Website
  * Mounted at /api/public without authentication requirements.
  */
 
@@ -27,6 +27,7 @@ import {
 } from '../services/public/registrationService.js';
 import { normalizeEthiopianPhone } from '../utils/phone.js';
 import { translations } from '../translations.js';
+import { sendRegistrationSms } from '../services/smsNotificationService.js';
 import { readSetting } from '../backend/adminContentRoutes.js';
 import {
   sendRegistrationOtp,
@@ -347,26 +348,38 @@ publicRouter.post('/registrations', (req: Request, res: Response, next: NextFunc
         req.body.gender = req.body.gender.toLowerCase();
       }
 
-      const validation = validateRegistrationInput(req.body, idDocFile, extraDocs);
-      if (!validation.isValid) {
-        discardUploads();
-        return fail(res, 'Validation failed', 400, validation.fields);
-      }
-
-      // The browser FormData representation flattens nested names such as education[0].;
-      // the explicit JSON payload preserves the complete official form without losing arrays.
+      // Parse the complete wizard payload before validating. Only the final wizard step
+      // is mounted in the DOM, so multipart fields alone do not contain earlier-step values.
       if (typeof req.body.officialFormData === 'string') {
         try {
           const parsed = JSON.parse(req.body.officialFormData);
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-            req.body.officialFormData = parsed;
-          }
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Expected an object');
+          req.body = { ...parsed, ...req.body, officialFormData: parsed };
         } catch {
           discardUploads();
           return fail(res, 'officialFormData must contain valid JSON', 400);
         }
       }
+
+      const validation = validateRegistrationInput(req.body, idDocFile, extraDocs);
+      if (!validation.isValid) {
+        discardUploads();
+        return fail(res, 'Validation failed', 400, validation.fields);
+      }
       const member = await processRegistrationFilesAndSave(req.body, idDocFile!, extraDocs);
+
+      // Registration is already committed. SMS is best-effort and must not make a
+      // successful application appear to have failed if a provider/log is unavailable.
+      try {
+        await sendRegistrationSms('registration_received', {
+          memberId: member.memberId,
+          memberNo: member.memberNo,
+          fullName: String(req.body.fullName || '').trim(),
+          phone: String(req.body.phone || '').trim(),
+        });
+      } catch (smsError) {
+        console.error('[SMS] Registration-received notification failed:', smsError);
+      }
 
       return res.status(201).json({
         success: true,

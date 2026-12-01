@@ -1,6 +1,6 @@
 /**
- * Provider-independent SMS boundary for OPHEA.
- * No provider is selected or contacted until OPHEA purchases/configures one.
+ * Provider-independent SMS boundary for OHPEA.
+ * No provider is selected or contacted until OHPEA purchases/configures one.
  * Provider adapters can implement SmsProvider without changing application flows.
  */
 export type SmsDeliveryStatus = 'sent' | 'failed' | 'not_configured';
@@ -18,11 +18,11 @@ export interface SmsProvider {
 }
 
 const SMS_TEMPLATES = [
-  { key: 'registration_received', label: 'Registration received', message: 'Dear {{fullName}}, your OPHEA membership application {{memberNo}} has been received and is pending review.' },
-  { key: 'registration_approved', label: 'Registration approved', message: 'Congratulations {{fullName}}! Your OPHEA membership application {{memberNo}} has been approved.' },
-  { key: 'payment_received', label: 'Payment received', message: 'Dear {{fullName}}, OPHEA received your contribution of {{amount}} ETB. Receipt: {{receiptNo}}.' },
-  { key: 'payment_reminder', label: 'Payment reminder', message: 'Dear {{fullName}}, your OPHEA contribution is due. Please contact the office for payment details.' },
-  { key: 'otp', label: 'Phone verification code', message: 'Your OPHEA verification code is {{code}}. It expires in {{minutes}} minutes.' },
+  { key: 'registration_received', label: 'Registration received', envKey: 'SMS_TEMPLATE_REGISTRATION_RECEIVED', message: 'Dear {{fullName}}, your OHPEA membership application {{memberNo}} has been received. Your application is pending approval. We will notify you once it has been reviewed.' },
+  { key: 'registration_approved', label: 'Registration approved', envKey: 'SMS_TEMPLATE_REGISTRATION_APPROVED', message: 'Dear {{fullName}}, congratulations! Your OHPEA membership application {{memberNo}} has been approved. Welcome to OHPEA.' },
+  { key: 'payment_received', label: 'Payment received', message: 'Dear {{fullName}}, OHPEA received your contribution of {{amount}} ETB. Receipt: {{receiptNo}}.' },
+  { key: 'payment_reminder', label: 'Payment reminder', message: 'Dear {{fullName}}, your OHPEA contribution is due. Please contact the office for payment details.' },
+  { key: 'otp', label: 'Phone verification code', message: 'Your OHPEA verification code is {{code}}. It expires in {{minutes}} minutes.' },
 ];
 
 class SmsService {
@@ -50,7 +50,18 @@ class SmsService {
   }
 
   public getTemplates() {
-    return SMS_TEMPLATES;
+    return SMS_TEMPLATES.map(({ envKey, ...template }) => ({
+      ...template,
+      message: process.env[envKey] || template.message,
+    }));
+  }
+
+  public renderTemplate(key: string, variables: Record<string, string | number | null | undefined>): string {
+    const template = this.getTemplates().find((item) => item.key === key);
+    if (!template) throw new Error(`Unknown SMS template: ${key}`);
+    return template.message.replace(/{{\s*([a-zA-Z0-9_]+)\s*}}/g, (_match, name: string) =>
+      String(variables[name] ?? '')
+    );
   }
 
   public async sendSms(_to: string, _message: string): Promise<SmsSendResult> {

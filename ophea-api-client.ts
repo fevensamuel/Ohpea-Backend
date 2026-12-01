@@ -1,6 +1,6 @@
 /**
- * OPHEA Universal TypeScript API Client
- * Drop-in client library for connecting separate Public Websites and Admin Portals to the OPHEA REST API.
+ * OHPEA Universal TypeScript API Client
+ * Drop-in client library for connecting separate Public Websites and Admin Portals to the OHPEA REST API.
  */
 
 export interface ApiResponse<T = any> {
@@ -17,7 +17,7 @@ export interface ApiResponse<T = any> {
   };
 }
 
-export class OpheaApiClient {
+export class OhpeaApiClient {
   private baseUrl: string;
   private tokenKey = 'ophea_jwt_token';
 
@@ -469,4 +469,4 @@ export class OpheaApiClient {
   }
 }
 
-export const opheaApi = new OpheaApiClient();
+export const opheaApi = new OhpeaApiClient();

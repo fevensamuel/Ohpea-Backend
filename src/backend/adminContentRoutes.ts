@@ -1,7 +1,7 @@
 /**
  * Admin content, communication, settings and user-management routes.
  * Every response goes through adminDto mappers so the admin portal always receives
- * the exact shapes declared in Ophea-Admin/src/types/api.ts.
+ * the exact shapes declared in Ohpea-Admin/src/types/api.ts.
  */
 
 import express, { Request, Response } from 'express';

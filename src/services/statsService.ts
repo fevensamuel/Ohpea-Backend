@@ -1,6 +1,6 @@
 /**
  * Dashboard aggregation. Returns exactly the shapes declared in
- * Ophea-Admin/src/types/api.ts (DashboardSummary, DashboardDimensionItem, ContributionSnapshot).
+ * Ohpea-Admin/src/types/api.ts (DashboardSummary, DashboardDimensionItem, ContributionSnapshot).
  * Aggregation is done in JS over small projections so it behaves the same on PostgreSQL and pg-mem.
  */
 

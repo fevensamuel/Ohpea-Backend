@@ -114,7 +114,7 @@ export interface RegistrationForm {
 
 type Query = Record<string, string | number | boolean | undefined | null>;
 
-export class OpheaPublicClient {
+export class OhpeaPublicClient {
   private baseUrl: string;
   constructor(rawBase: string) {
     this.baseUrl = rawBase.replace(/\/+$/, '');
@@ -206,4 +206,4 @@ if (!envUrl && isProd) {
   );
 }
 
-export const api = new OpheaPublicClient(envUrl || 'http://localhost:3000/api');
+export const api = new OhpeaPublicClient(envUrl || 'http://localhost:3000/api');

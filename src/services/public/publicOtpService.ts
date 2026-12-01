@@ -63,7 +63,7 @@ export async function sendRegistrationOtp(
   }
 
   // Dispatch through the configured provider adapter (disabled until one is purchased).
-  const msg = `OPHEA: Your public registration verification code is ${code}. It expires in 5 minutes.`;
+  const msg = `OHPEA: Your public registration verification code is ${code}. It expires in 5 minutes.`;
   const delivery = await smsService.sendSms(phone, msg);
   if (!delivery.success) return { success: false, error: delivery.error || 'Unable to send verification code' };
 

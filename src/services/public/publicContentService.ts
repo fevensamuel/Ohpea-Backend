@@ -13,7 +13,7 @@ export async function getPublicSiteSettings() {
 
   return {
     orgName: i18n(branding.orgName, branding.orgNameOm),
-    shortName: 'OPHEA',
+    shortName: 'OHPEA',
     tagline: i18n(branding.tagline),
     mission: i18n(branding.mission),
     vision: i18n(branding.vision),

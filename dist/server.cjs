@@ -1388,7 +1388,7 @@ async function seedInitialData(pool) {
         "superadmin",
         adminEmail,
         passwordHash,
-        "OPHEA Central Administrator",
+        "OHPEA Central Administrator",
         "SuperAdmin",
         superAdminPermissions,
         true,
@@ -1518,9 +1518,9 @@ async function seedInitialData(pool) {
         "obj-general",
         "general",
         JSON.stringify({
-          en: "General Objective of OPHEA",
-          om: "Kaayyoo Waliigalaa OPHEA",
-          am: "\u12E8OPHEA \u12A0\u1320\u1243\u120B\u12ED \u12D3\u120B\u121B"
+          en: "General Objective of OHPEA",
+          om: "Kaayyoo Waliigalaa OHPEA",
+          am: "\u12E8OHPEA \u12A0\u1320\u1243\u120B\u12ED \u12D3\u120B\u121B"
         }),
         JSON.stringify({
           en: "To promote the development, professionalism, quality, and competitiveness of the hospitality and tourism industry in Oromia by strengthening cooperation among hospitality professionals, improving service standards, and supporting sustainable tourism development.",
@@ -1800,10 +1800,10 @@ var dbOperations = {
     const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
     const res = await query(
       "SELECT count(*) as count FROM members WHERE member_no LIKE $1",
-      [`OPHEA-${currentYear}-%`]
+      [`OHPEA-${currentYear}-%`]
     );
     const nextSeq = parseInt(res.rows[0].count, 10) + 1;
-    return `OPHEA-${currentYear}-${String(nextSeq).padStart(5, "0")}`;
+    return `OHPEA-${currentYear}-${String(nextSeq).padStart(5, "0")}`;
   },
   async getNextReceiptNumber() {
     const currentYear = (/* @__PURE__ */ new Date()).getFullYear();
@@ -3746,24 +3746,24 @@ var import_nodemailer = __toESM(require("nodemailer"), 1);
 // src/translations.ts
 var translations = {
   en: {
-    "otp.subject": "Your OPHEA Verification Code",
+    "otp.subject": "Your OHPEA Verification Code",
     "otp.emailBody": "Your verification code is: {{code}}. It will expire in {{minutes}} minutes. Do not share this code with anyone.",
-    "otp.sms": "OPHEA: Your verification code is {{code}}. Valid for {{minutes}} min.",
-    "registration.receivedSubject": "OPHEA Membership Registration Received",
-    "registration.receivedBody": "Dear {{fullName}}, your registration for OPHEA membership has been received. Your registration number is {{memberNo}}. Our administration team will review your application and documents shortly.",
-    "registration.receivedSms": "OPHEA: Hello {{fullName}}, your registration #{{memberNo}} has been received and is under review.",
-    "registration.approvedSubject": "Congratulations! Your OPHEA Membership Application is Approved",
+    "otp.sms": "OHPEA: Your verification code is {{code}}. Valid for {{minutes}} min.",
+    "registration.receivedSubject": "OHPEA Membership Registration Received",
+    "registration.receivedBody": "Dear {{fullName}}, your registration for OHPEA membership has been received. Your registration number is {{memberNo}}. Our administration team will review your application and documents shortly.",
+    "registration.receivedSms": "OHPEA: Hello {{fullName}}, your registration #{{memberNo}} has been received and is under review.",
+    "registration.approvedSubject": "Congratulations! Your OHPEA Membership Application is Approved",
     "registration.approvedBody": "Dear {{fullName}}, your membership application has been approved! Your member number is {{memberNo}}. Please proceed with your contribution to activate your full membership.",
-    "registration.approvedSms": "OPHEA: Congratulations {{fullName}}! Your membership application (#{{memberNo}}) is approved.",
-    "registration.rejectedSubject": "Update regarding your OPHEA Membership Application",
-    "registration.rejectedBody": "Dear {{fullName}}, thank you for your application to OPHEA. Unfortunately, we could not approve your application at this time. Reason: {{reason}}.",
-    "registration.rejectedSms": "OPHEA: Update on membership application #{{memberNo}}: Unfortunately it could not be approved. Reason: {{reason}}.",
-    "payment.receiptSubject": "OPHEA Contribution Payment Receipt - {{receiptNo}}",
+    "registration.approvedSms": "OHPEA: Congratulations {{fullName}}! Your membership application (#{{memberNo}}) is approved.",
+    "registration.rejectedSubject": "Update regarding your OHPEA Membership Application",
+    "registration.rejectedBody": "Dear {{fullName}}, thank you for your application to OHPEA. Unfortunately, we could not approve your application at this time. Reason: {{reason}}.",
+    "registration.rejectedSms": "OHPEA: Update on membership application #{{memberNo}}: Unfortunately it could not be approved. Reason: {{reason}}.",
+    "payment.receiptSubject": "OHPEA Contribution Payment Receipt - {{receiptNo}}",
     "payment.receiptBody": "Dear {{fullName}}, thank you for your contribution payment of {{amount}} ETB ({{period}}). Receipt number: {{receiptNo}}.",
-    "payment.receiptSms": "OPHEA: Received {{amount}} ETB contribution from {{fullName}}. Receipt #{{receiptNo}}. Thank you for supporting OPHEA!",
-    "payment.reminderSubject": "OPHEA Contribution Reminder",
-    "payment.reminderBody": "Dear {{fullName}}, this is a friendly reminder that your {{period}} contribution for OPHEA is due. Thank you for your continued support.",
-    "payment.reminderSms": "OPHEA: Reminder to {{fullName}}: Your {{period}} contribution is due. Thank you.",
+    "payment.receiptSms": "OHPEA: Received {{amount}} ETB contribution from {{fullName}}. Receipt #{{receiptNo}}. Thank you for supporting OHPEA!",
+    "payment.reminderSubject": "OHPEA Contribution Reminder",
+    "payment.reminderBody": "Dear {{fullName}}, this is a friendly reminder that your {{period}} contribution for OHPEA is due. Thank you for your continued support.",
+    "payment.reminderSms": "OHPEA: Reminder to {{fullName}}: Your {{period}} contribution is due. Thank you.",
     "error.unauthorized": "Unauthorized: Access token is missing or invalid.",
     "error.forbidden": "Forbidden: You do not have permission to perform this action.",
     "error.notFound": "Resource not found.",
@@ -3772,24 +3772,24 @@ var translations = {
     "error.rateLimited": "Too many requests. Please try again later."
   },
   om: {
-    "otp.subject": "Koodii Eenyummeessaa OPHEA Keessan",
+    "otp.subject": "Koodii Eenyummeessaa OHPEA Keessan",
     "otp.emailBody": "Koodiin mirkaneessaa keessan: {{code}}. Daqiiqaa {{minutes}} keessatti darba. Eenyumayyuuf hin qoodinaa.",
-    "otp.sms": "OPHEA: Koodiin keessan {{code}}. Daqiiqaa {{minutes}}f qofa hojjeta.",
-    "registration.receivedSubject": "Galmeen Miseensummaa OPHEA Qaqqabeera",
-    "registration.receivedBody": "Kabajamoo {{fullName}}, iyyanni miseensummaa OPHEA keessan dhiyaateera. Lakkoofsi galmee keessan {{memberNo}} dha. Gareen keenya ragaalee keessan qoratee deebii isiniif kenna.",
-    "registration.receivedSms": "OPHEA: Nagaa {{fullName}}, galmeen keessan lakk. #{{memberNo}} qaqqabee qoratamaa jira.",
-    "registration.approvedSubject": "Baga Gammadxan! Iyyanni Miseensummaa OPHEA Keessan Ragga'eera",
+    "otp.sms": "OHPEA: Koodiin keessan {{code}}. Daqiiqaa {{minutes}}f qofa hojjeta.",
+    "registration.receivedSubject": "Galmeen Miseensummaa OHPEA Qaqqabeera",
+    "registration.receivedBody": "Kabajamoo {{fullName}}, iyyanni miseensummaa OHPEA keessan dhiyaateera. Lakkoofsi galmee keessan {{memberNo}} dha. Gareen keenya ragaalee keessan qoratee deebii isiniif kenna.",
+    "registration.receivedSms": "OHPEA: Nagaa {{fullName}}, galmeen keessan lakk. #{{memberNo}} qaqqabee qoratamaa jira.",
+    "registration.approvedSubject": "Baga Gammadxan! Iyyanni Miseensummaa OHPEA Keessan Ragga'eera",
     "registration.approvedBody": "Kabajamoo {{fullName}}, iyyanni miseensummaa keessan ragga'eera! Lakkoofsi miseensaa: {{memberNo}}.",
-    "registration.approvedSms": "OPHEA: Baga gammadde {{fullName}}! Iyyanni miseensummaa kee (#{{memberNo}}) ragga'eera.",
-    "registration.rejectedSubject": "Waa'ee Iyyata Miseensummaa OPHEA Keessan",
+    "registration.approvedSms": "OHPEA: Baga gammadde {{fullName}}! Iyyanni miseensummaa kee (#{{memberNo}}) ragga'eera.",
+    "registration.rejectedSubject": "Waa'ee Iyyata Miseensummaa OHPEA Keessan",
     "registration.rejectedBody": "Kabajamoo {{fullName}}, iyyanni keessan yeroo ammaa hin fudhatamne. Sababa: {{reason}}.",
-    "registration.rejectedSms": "OPHEA: Iyyanni miseensaa #{{memberNo}} hin raggaane. Sababa: {{reason}}.",
-    "payment.receiptSubject": "Nagahee Kaffaltii Gumaacha OPHEA - {{receiptNo}}",
+    "registration.rejectedSms": "OHPEA: Iyyanni miseensaa #{{memberNo}} hin raggaane. Sababa: {{reason}}.",
+    "payment.receiptSubject": "Nagahee Kaffaltii Gumaacha OHPEA - {{receiptNo}}",
     "payment.receiptBody": "Kabajamoo {{fullName}}, kaffaltii gumaacha keessan Qarshii {{amount}} ETB galateeffanna. Lakkoofsi nagahee: {{receiptNo}}.",
-    "payment.receiptSms": "OPHEA: Gumaachi Qar. {{amount}} {{fullName}} irraa qaqqabeera. Nagahee #{{receiptNo}}. Galatoomaa!",
-    "payment.reminderSubject": "Yaadachiisa Kaffaltii Gumaacha OPHEA",
+    "payment.receiptSms": "OHPEA: Gumaachi Qar. {{amount}} {{fullName}} irraa qaqqabeera. Nagahee #{{receiptNo}}. Galatoomaa!",
+    "payment.reminderSubject": "Yaadachiisa Kaffaltii Gumaacha OHPEA",
     "payment.reminderBody": "Kabajamoo {{fullName}}, kaffaltiin gumaacha keessan yeroon isaa ga'eera. Deeggarsa keessaniif galatoomaa.",
-    "payment.reminderSms": "OPHEA: Yaadachiisa {{fullName}}: Yeroon kaffaltii gumaacha keessanii ga'eera. Galatoomaa.",
+    "payment.reminderSms": "OHPEA: Yaadachiisa {{fullName}}: Yeroon kaffaltii gumaacha keessanii ga'eera. Galatoomaa.",
     "error.unauthorized": "Hayyama hin qabdan: Hayyamni keessan sirrii miti.",
     "error.forbidden": "Dhorkameera: Gocha kana raawwachuuf mirga hin qabdan.",
     "error.notFound": "Qabeenyi hin argamne.",
@@ -3800,22 +3800,22 @@ var translations = {
   am: {
     "otp.subject": "\u12E8\u12A6\u122E\u121A\u12EB \u1206\u1235\u1352\u1273\u120A\u1272 \u121B\u1205\u1260\u122D \u12E8\u121B\u1228\u130B\u1308\u132B \u12AE\u12F5",
     "otp.emailBody": "\u12E8\u121B\u1228\u130B\u1308\u132B \u12AE\u12F5\u12CE\u1361 {{code}} \u1290\u12CD\u1362 \u12ED\u1205 \u12AE\u12F5 \u1260{{minutes}} \u12F0\u1242\u1243\u12CE\u127D \u12CD\u1235\u1325 \u12EB\u1260\u1243\u120D\u1362",
-    "otp.sms": "OPHEA: \u12E8\u121B\u1228\u130B\u1308\u132B \u12AE\u12F5\u12CE {{code}} \u1290\u12CD\u1362 \u1208{{minutes}} \u12F0\u1242\u1243 \u12EB\u1308\u1208\u130D\u120B\u120D\u1362",
+    "otp.sms": "OHPEA: \u12E8\u121B\u1228\u130B\u1308\u132B \u12AE\u12F5\u12CE {{code}} \u1290\u12CD\u1362 \u1208{{minutes}} \u12F0\u1242\u1243 \u12EB\u1308\u1208\u130D\u120B\u120D\u1362",
     "registration.receivedSubject": "\u12E8\u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE \u12F0\u122D\u1236\u1293\u120D",
-    "registration.receivedBody": "\u12CD\u12F5 {{fullName}}\u1363 \u12E8OPHEA \u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE \u12F0\u122D\u1236\u1293\u120D\u1362 \u12E8\u1218\u1218\u12DD\u1308\u1262\u12EB \u1241\u1325\u122D\u12CE {{memberNo}} \u1290\u12CD\u1362",
-    "registration.receivedSms": "OPHEA: \u1230\u120B\u121D {{fullName}}\u1363 \u121B\u1218\u120D\u12A8\u127B\u12CE #{{memberNo}} \u12F0\u122D\u1236\u1295 \u1260\u130D\u121D\u1308\u121B \u120B\u12ED \u1290\u12CD\u1362",
+    "registration.receivedBody": "\u12CD\u12F5 {{fullName}}\u1363 \u12E8OHPEA \u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE \u12F0\u122D\u1236\u1293\u120D\u1362 \u12E8\u1218\u1218\u12DD\u1308\u1262\u12EB \u1241\u1325\u122D\u12CE {{memberNo}} \u1290\u12CD\u1362",
+    "registration.receivedSms": "OHPEA: \u1230\u120B\u121D {{fullName}}\u1363 \u121B\u1218\u120D\u12A8\u127B\u12CE #{{memberNo}} \u12F0\u122D\u1236\u1295 \u1260\u130D\u121D\u1308\u121B \u120B\u12ED \u1290\u12CD\u1362",
     "registration.approvedSubject": "\u12A5\u1295\u12B3\u1295 \u12F0\u1235 \u12A0\u120E\u1275! \u12E8\u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE \u1338\u12F5\u124B\u120D",
     "registration.approvedBody": "\u12CD\u12F5 {{fullName}}\u1363 \u12E8\u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE \u1338\u12F5\u124B\u120D! \u12E8\u12A0\u1263\u120D\u1290\u1275 \u1218\u1208\u12EB \u1241\u1325\u122D\u12CE\u1361 {{memberNo}}\u1362",
-    "registration.approvedSms": "OPHEA: \u12A5\u1295\u12B3\u1295 \u12F0\u1235 \u12A0\u120E\u1275 {{fullName}}! \u12E8\u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE (#{{memberNo}}) \u1338\u12F5\u124B\u120D\u1362",
+    "registration.approvedSms": "OHPEA: \u12A5\u1295\u12B3\u1295 \u12F0\u1235 \u12A0\u120E\u1275 {{fullName}}! \u12E8\u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE (#{{memberNo}}) \u1338\u12F5\u124B\u120D\u1362",
     "registration.rejectedSubject": "\u1235\u1208 \u12A0\u1263\u120D\u1290\u1275 \u121B\u1218\u120D\u12A8\u127B\u12CE",
     "registration.rejectedBody": "\u12CD\u12F5 {{fullName}}\u1363 \u121B\u1218\u120D\u12A8\u127B\u12CE \u1260\u12A0\u1201\u1291 \u12C8\u1245\u1275 \u12A0\u120D\u1270\u1240\u1260\u1208\u121D\u1362 \u121D\u12AD\u1295\u12EB\u1275\u1361 {{reason}}\u1362",
-    "registration.rejectedSms": "OPHEA: \u121B\u1218\u120D\u12A8\u127B #{{memberNo}} \u12A0\u120D\u1338\u12F0\u1240\u121D\u1362 \u121D\u12AD\u1295\u12EB\u1275\u1361 {{reason}}\u1362",
-    "payment.receiptSubject": "\u12E8OPHEA \u12AD\u134D\u12EB \u12F0\u1228\u1230\u129D - {{receiptNo}}",
+    "registration.rejectedSms": "OHPEA: \u121B\u1218\u120D\u12A8\u127B #{{memberNo}} \u12A0\u120D\u1338\u12F0\u1240\u121D\u1362 \u121D\u12AD\u1295\u12EB\u1275\u1361 {{reason}}\u1362",
+    "payment.receiptSubject": "\u12E8OHPEA \u12AD\u134D\u12EB \u12F0\u1228\u1230\u129D - {{receiptNo}}",
     "payment.receiptBody": "\u12CD\u12F5 {{fullName}}\u1363 \u12E8{{amount}} \u1265\u122D \u1218\u12CB\u132E \u12AD\u134D\u12EB\u12CE \u12F0\u122D\u1236\u1293\u120D\u1362 \u12F0\u1228\u1230\u129D \u1241\u1325\u122D\u1361 {{receiptNo}}\u1362",
-    "payment.receiptSms": "OPHEA: \u12E8{{amount}} \u1265\u122D \u1218\u12CB\u132E \u12A8{{fullName}} \u12F0\u122D\u1236\u1293\u120D\u1362 \u12F0\u1228\u1230\u129D #{{receiptNo}}\u1362 \u12A5\u1293\u1218\u1230\u130D\u1293\u1208\u1295!",
+    "payment.receiptSms": "OHPEA: \u12E8{{amount}} \u1265\u122D \u1218\u12CB\u132E \u12A8{{fullName}} \u12F0\u122D\u1236\u1293\u120D\u1362 \u12F0\u1228\u1230\u129D #{{receiptNo}}\u1362 \u12A5\u1293\u1218\u1230\u130D\u1293\u1208\u1295!",
     "payment.reminderSubject": "\u12E8\u1218\u12CB\u132E \u12AD\u134D\u12EB \u121B\u1235\u1273\u12C8\u123B",
-    "payment.reminderBody": "\u12CD\u12F5 {{fullName}}\u1363 \u12E8OPHEA \u1218\u12CB\u132E \u12AD\u134D\u12EB \u130A\u12DC \u1218\u12F5\u1228\u1231\u1295 \u12A5\u1293\u1235\u1273\u12CD\u1233\u1208\u1295\u1362",
-    "payment.reminderSms": "OPHEA: \u121B\u1235\u1273\u12C8\u123B \u1208{{fullName}}\u1361 \u12E8\u1218\u12CB\u132E \u12AD\u134D\u12EB\u12CE \u12F0\u122D\u1237\u120D\u1362 \u12A5\u1293\u1218\u1230\u130D\u1293\u1208\u1295\u1362",
+    "payment.reminderBody": "\u12CD\u12F5 {{fullName}}\u1363 \u12E8OHPEA \u1218\u12CB\u132E \u12AD\u134D\u12EB \u130A\u12DC \u1218\u12F5\u1228\u1231\u1295 \u12A5\u1293\u1235\u1273\u12CD\u1233\u1208\u1295\u1362",
+    "payment.reminderSms": "OHPEA: \u121B\u1235\u1273\u12C8\u123B \u1208{{fullName}}\u1361 \u12E8\u1218\u12CB\u132E \u12AD\u134D\u12EB\u12CE \u12F0\u122D\u1237\u120D\u1362 \u12A5\u1293\u1218\u1230\u130D\u1293\u1208\u1295\u1362",
     "error.unauthorized": "\u1348\u1243\u12F5 \u12A0\u120D\u1270\u1230\u1320\u12CE\u1275\u121D\u1361 \u121B\u1235\u1228\u1303\u12CE \u1275\u12AD\u12AD\u120D \u12A0\u12ED\u12F0\u1208\u121D\u1362",
     "error.forbidden": "\u12E8\u1270\u12A8\u1208\u12A8\u1208\u1361 \u12ED\u1205\u1295\u1295 \u1270\u130D\u1263\u122D \u1208\u121B\u12A8\u1293\u12C8\u1295 \u1348\u1243\u12F5 \u12E8\u1208\u12CE\u1275\u121D\u1362",
     "error.notFound": "\u1218\u1228\u1303\u12CD \u12A0\u120D\u1270\u1308\u1298\u121D\u1362",
@@ -3824,24 +3824,24 @@ var translations = {
     "error.rateLimited": "\u1270\u12F0\u130B\u130B\u121A \u1219\u12A8\u122B\u1362 \u12A5\u1263\u12AD\u12CE \u1275\u1295\u123D \u1246\u12ED\u1270\u12CD \u12A5\u1295\u12F0\u1308\u1293 \u12ED\u121E\u12AD\u1229\u1362"
   },
   ar: {
-    "otp.subject": "\u0631\u0645\u0632 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0641\u064A \u062C\u0645\u0639\u064A\u0629 OPHEA",
+    "otp.subject": "\u0631\u0645\u0632 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0641\u064A \u062C\u0645\u0639\u064A\u0629 OHPEA",
     "otp.emailBody": "\u0631\u0645\u0632 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0647\u0648: {{code}}. \u0635\u0627\u0644\u062D \u0644\u0645\u062F\u0629 {{minutes}} \u062F\u0642\u064A\u0642\u0629.",
-    "otp.sms": "OPHEA: \u0631\u0645\u0632 \u0627\u0644\u062A\u062D\u0642\u0642 \u0647\u0648 {{code}}\u060C \u0635\u0627\u0644\u062D \u0644\u0645\u062F\u0629 {{minutes}} \u062F\u0642\u064A\u0642\u0629.",
-    "registration.receivedSubject": "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u0627\u0644\u0639\u0636\u0648\u064A\u0629 \u0641\u064A OPHEA",
+    "otp.sms": "OHPEA: \u0631\u0645\u0632 \u0627\u0644\u062A\u062D\u0642\u0642 \u0647\u0648 {{code}}\u060C \u0635\u0627\u0644\u062D \u0644\u0645\u062F\u0629 {{minutes}} \u062F\u0642\u064A\u0642\u0629.",
+    "registration.receivedSubject": "\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u0627\u0644\u0639\u0636\u0648\u064A\u0629 \u0641\u064A OHPEA",
     "registration.receivedBody": "\u0639\u0632\u064A\u0632\u064A {{fullName}}\u060C \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628 \u0639\u0636\u0648\u064A\u062A\u0643 \u0628\u0646\u062C\u0627\u062D. \u0631\u0642\u0645 \u0627\u0644\u062A\u0633\u062C\u064A\u0644: {{memberNo}}.",
-    "registration.receivedSms": "OPHEA: \u0645\u0631\u062D\u0628\u0627\u064B {{fullName}}\u060C \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628\u0643 #{{memberNo}} \u0648\u0647\u0648 \u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629.",
+    "registration.receivedSms": "OHPEA: \u0645\u0631\u062D\u0628\u0627\u064B {{fullName}}\u060C \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0637\u0644\u0628\u0643 #{{memberNo}} \u0648\u0647\u0648 \u0642\u064A\u062F \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629.",
     "registration.approvedSubject": "\u062A\u0647\u0627\u0646\u064A\u0646\u0627! \u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0637\u0644\u0628 \u0639\u0636\u0648\u064A\u062A\u0643",
     "registration.approvedBody": "\u0639\u0632\u064A\u0632\u064A {{fullName}}\u060C \u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0637\u0644\u0628 \u0639\u0636\u0648\u064A\u062A\u0643! \u0631\u0642\u0645 \u0627\u0644\u0639\u0636\u0648\u064A\u0629 \u0627\u0644\u062E\u0627\u0635 \u0628\u0643: {{memberNo}}.",
-    "registration.approvedSms": "OPHEA: \u0645\u0628\u0631\u0648\u0643 {{fullName}}! \u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0639\u0636\u0648\u064A\u062A\u0643 \u0631\u0642\u0645 {{memberNo}}.",
-    "registration.rejectedSubject": "\u0628\u0634\u0623\u0646 \u0637\u0644\u0628 \u0639\u0636\u0648\u064A\u062A\u0643 \u0641\u064A OPHEA",
+    "registration.approvedSms": "OHPEA: \u0645\u0628\u0631\u0648\u0643 {{fullName}}! \u062A\u0645\u062A \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0639\u0636\u0648\u064A\u062A\u0643 \u0631\u0642\u0645 {{memberNo}}.",
+    "registration.rejectedSubject": "\u0628\u0634\u0623\u0646 \u0637\u0644\u0628 \u0639\u0636\u0648\u064A\u062A\u0643 \u0641\u064A OHPEA",
     "registration.rejectedBody": "\u0639\u0632\u064A\u0632\u064A {{fullName}}\u060C \u0646\u0623\u0633\u0641 \u0644\u0639\u062F\u0645 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0637\u0644\u0628\u0643 \u0641\u064A \u0627\u0644\u0648\u0642\u062A \u0627\u0644\u062D\u0627\u0644\u064A. \u0627\u0644\u0633\u0628\u0628: {{reason}}.",
-    "registration.rejectedSms": "OPHEA: \u0644\u0645 \u062A\u062A\u0645 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628 #{{memberNo}}. \u0627\u0644\u0633\u0628\u0628: {{reason}}.",
-    "payment.receiptSubject": "\u0625\u064A\u0635\u0627\u0644 \u062F\u0641\u0639 \u0645\u0633\u0627\u0647\u0645\u0629 OPHEA - {{receiptNo}}",
+    "registration.rejectedSms": "OHPEA: \u0644\u0645 \u062A\u062A\u0645 \u0627\u0644\u0645\u0648\u0627\u0641\u0642\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0628 #{{memberNo}}. \u0627\u0644\u0633\u0628\u0628: {{reason}}.",
+    "payment.receiptSubject": "\u0625\u064A\u0635\u0627\u0644 \u062F\u0641\u0639 \u0645\u0633\u0627\u0647\u0645\u0629 OHPEA - {{receiptNo}}",
     "payment.receiptBody": "\u0639\u0632\u064A\u0632\u064A {{fullName}}\u060C \u0634\u0643\u0631\u0627\u064B \u0644\u062F\u0641\u0639\u0643 \u0645\u0633\u0627\u0647\u0645\u0629 \u0628\u0642\u064A\u0645\u0629 {{amount}} \u0628\u0631 \u0625\u062B\u064A\u0648\u0628\u064A. \u0631\u0642\u0645 \u0627\u0644\u0625\u064A\u0635\u0627\u0644: {{receiptNo}}.",
-    "payment.receiptSms": "OPHEA: \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 {{amount}} \u0628\u0631 \u0645\u0646 {{fullName}}. \u0631\u0642\u0645 \u0627\u0644\u0625\u064A\u0635\u0627\u0644 #{{receiptNo}}.",
-    "payment.reminderSubject": "\u062A\u0630\u0643\u064A\u0631 \u0628\u0645\u0633\u0627\u0647\u0645\u0629 OPHEA",
+    "payment.receiptSms": "OHPEA: \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 {{amount}} \u0628\u0631 \u0645\u0646 {{fullName}}. \u0631\u0642\u0645 \u0627\u0644\u0625\u064A\u0635\u0627\u0644 #{{receiptNo}}.",
+    "payment.reminderSubject": "\u062A\u0630\u0643\u064A\u0631 \u0628\u0645\u0633\u0627\u0647\u0645\u0629 OHPEA",
     "payment.reminderBody": "\u0639\u0632\u064A\u0632\u064A {{fullName}}\u060C \u0646\u0648\u062F \u062A\u0630\u0643\u064A\u0631\u0643 \u0628\u0645\u0648\u0639\u062F \u062F\u0641\u0639 \u0645\u0633\u0627\u0647\u0645\u062A\u0643 \u0627\u0644\u062F\u0648\u0631\u064A\u0629 \u0641\u064A \u0627\u0644\u062C\u0645\u0639\u064A\u0629.",
-    "payment.reminderSms": "OPHEA: \u062A\u0630\u0643\u064A\u0631 \u0644\u0644\u0639\u0636\u0648 {{fullName}}: \u062D\u0627\u0646 \u0645\u0648\u0639\u062F \u0627\u0644\u0645\u0633\u0627\u0647\u0645\u0629 \u0627\u0644\u062F\u0648\u0631\u064A\u0629. \u0634\u0643\u0631\u0627\u064B \u0644\u0643\u0645.",
+    "payment.reminderSms": "OHPEA: \u062A\u0630\u0643\u064A\u0631 \u0644\u0644\u0639\u0636\u0648 {{fullName}}: \u062D\u0627\u0646 \u0645\u0648\u0639\u062F \u0627\u0644\u0645\u0633\u0627\u0647\u0645\u0629 \u0627\u0644\u062F\u0648\u0631\u064A\u0629. \u0634\u0643\u0631\u0627\u064B \u0644\u0643\u0645.",
     "error.unauthorized": "\u063A\u064A\u0631 \u0645\u0635\u0631\u062D: \u0631\u0645\u0632 \u0627\u0644\u062F\u062E\u0648\u0644 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D.",
     "error.forbidden": "\u0645\u0645\u0646\u0648\u0639: \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629 \u0644\u062A\u0646\u0641\u064A\u0630 \u0647\u0630\u0627 \u0627\u0644\u0625\u062C\u0631\u0627\u0621.",
     "error.notFound": "\u0627\u0644\u0645\u0648\u0631\u062F \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.",
@@ -3850,24 +3850,24 @@ var translations = {
     "error.rateLimited": "\u0637\u0644\u0628\u0627\u062A \u0643\u062B\u064A\u0631\u0629 \u062C\u062F\u0627\u064B. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0644\u0627\u062D\u0642\u0627\u064B."
   },
   fr: {
-    "otp.subject": "Votre code de v\xE9rification OPHEA",
+    "otp.subject": "Votre code de v\xE9rification OHPEA",
     "otp.emailBody": "Votre code de v\xE9rification est : {{code}}. Il expirera dans {{minutes}} minutes.",
-    "otp.sms": "OPHEA: Votre code est {{code}}. Valable {{minutes}} min.",
-    "registration.receivedSubject": "Inscription OPHEA bien re\xE7ue",
-    "registration.receivedBody": "Cher(e) {{fullName}}, votre inscription \xE0 l'OPHEA a \xE9t\xE9 re\xE7ue. Num\xE9ro d'enregistrement : {{memberNo}}.",
-    "registration.receivedSms": "OPHEA: Bonjour {{fullName}}, inscription #{{memberNo}} re\xE7ue et en cours d'examen.",
+    "otp.sms": "OHPEA: Votre code est {{code}}. Valable {{minutes}} min.",
+    "registration.receivedSubject": "Inscription OHPEA bien re\xE7ue",
+    "registration.receivedBody": "Cher(e) {{fullName}}, votre inscription \xE0 l'OHPEA a \xE9t\xE9 re\xE7ue. Num\xE9ro d'enregistrement : {{memberNo}}.",
+    "registration.receivedSms": "OHPEA: Bonjour {{fullName}}, inscription #{{memberNo}} re\xE7ue et en cours d'examen.",
     "registration.approvedSubject": "F\xE9licitations ! Votre demande d'adh\xE9sion est approuv\xE9e",
     "registration.approvedBody": "Cher(e) {{fullName}}, votre adh\xE9sion a \xE9t\xE9 approuv\xE9e ! Votre num\xE9ro de membre est {{memberNo}}.",
-    "registration.approvedSms": "OPHEA: F\xE9licitations {{fullName}} ! Votre adh\xE9sion (#{{memberNo}}) est approuv\xE9e.",
-    "registration.rejectedSubject": "Mise \xE0 jour concernant votre adh\xE9sion OPHEA",
+    "registration.approvedSms": "OHPEA: F\xE9licitations {{fullName}} ! Votre adh\xE9sion (#{{memberNo}}) est approuv\xE9e.",
+    "registration.rejectedSubject": "Mise \xE0 jour concernant votre adh\xE9sion OHPEA",
     "registration.rejectedBody": "Cher(e) {{fullName}}, nous ne pouvons pas approuver votre demande pour le moment. Motif : {{reason}}.",
-    "registration.rejectedSms": "OPHEA: Demande #{{memberNo}} non approuv\xE9e. Motif : {{reason}}.",
-    "payment.receiptSubject": "Re\xE7u de cotisation OPHEA - {{receiptNo}}",
+    "registration.rejectedSms": "OHPEA: Demande #{{memberNo}} non approuv\xE9e. Motif : {{reason}}.",
+    "payment.receiptSubject": "Re\xE7u de cotisation OHPEA - {{receiptNo}}",
     "payment.receiptBody": "Cher(e) {{fullName}}, nous confirmons la r\xE9ception de votre cotisation de {{amount}} ETB. Re\xE7u N\xB0 : {{receiptNo}}.",
-    "payment.receiptSms": "OPHEA: Re\xE7u {{amount}} ETB de {{fullName}}. Re\xE7u #{{receiptNo}}. Merci pour votre soutien !",
-    "payment.reminderSubject": "Rappel de cotisation OPHEA",
-    "payment.reminderBody": "Cher(e) {{fullName}}, rappel amical que votre cotisation OPHEA est due. Merci.",
-    "payment.reminderSms": "OPHEA: Rappel pour {{fullName}} : votre cotisation est due. Merci.",
+    "payment.receiptSms": "OHPEA: Re\xE7u {{amount}} ETB de {{fullName}}. Re\xE7u #{{receiptNo}}. Merci pour votre soutien !",
+    "payment.reminderSubject": "Rappel de cotisation OHPEA",
+    "payment.reminderBody": "Cher(e) {{fullName}}, rappel amical que votre cotisation OHPEA est due. Merci.",
+    "payment.reminderSms": "OHPEA: Rappel pour {{fullName}} : votre cotisation est due. Merci.",
     "error.unauthorized": "Non autoris\xE9 : jeton invalide ou manquant.",
     "error.forbidden": "Interdit : permissions insuffisantes.",
     "error.notFound": "Ressource introuvable.",
@@ -3893,7 +3893,7 @@ var EmailService = class {
   from;
   enabled;
   constructor() {
-    this.from = process.env.SMTP_FROM || "OPHEA <no-reply@ophea.org>";
+    this.from = process.env.SMTP_FROM || "OHPEA <no-reply@ophea.org>";
     const host = process.env.SMTP_HOST;
     const user = process.env.SMTP_USER;
     const pass = process.env.SMTP_PASS;
@@ -3960,11 +3960,11 @@ var emailService = new EmailService();
 
 // src/services/smsService.ts
 var SMS_TEMPLATES = [
-  { key: "registration_received", label: "Registration received", message: "Dear {{fullName}}, your OPHEA membership application {{memberNo}} has been received and is pending review." },
-  { key: "registration_approved", label: "Registration approved", message: "Congratulations {{fullName}}! Your OPHEA membership application {{memberNo}} has been approved." },
-  { key: "payment_received", label: "Payment received", message: "Dear {{fullName}}, OPHEA received your contribution of {{amount}} ETB. Receipt: {{receiptNo}}." },
-  { key: "payment_reminder", label: "Payment reminder", message: "Dear {{fullName}}, your OPHEA contribution is due. Please contact the office for payment details." },
-  { key: "otp", label: "Phone verification code", message: "Your OPHEA verification code is {{code}}. It expires in {{minutes}} minutes." }
+  { key: "registration_received", label: "Registration received", envKey: "SMS_TEMPLATE_REGISTRATION_RECEIVED", message: "Dear {{fullName}}, your OHPEA membership application {{memberNo}} has been received. Your application is pending approval. We will notify you once it has been reviewed." },
+  { key: "registration_approved", label: "Registration approved", envKey: "SMS_TEMPLATE_REGISTRATION_APPROVED", message: "Dear {{fullName}}, congratulations! Your OHPEA membership application {{memberNo}} has been approved. Welcome to OHPEA." },
+  { key: "payment_received", label: "Payment received", message: "Dear {{fullName}}, OHPEA received your contribution of {{amount}} ETB. Receipt: {{receiptNo}}." },
+  { key: "payment_reminder", label: "Payment reminder", message: "Dear {{fullName}}, your OHPEA contribution is due. Please contact the office for payment details." },
+  { key: "otp", label: "Phone verification code", message: "Your OHPEA verification code is {{code}}. It expires in {{minutes}} minutes." }
 ];
 var SmsService = class {
   // Deliberately unconfigured. A purchased provider adapter will be injected here later.
@@ -3985,7 +3985,18 @@ var SmsService = class {
     return Boolean(this.provider) && process.env.FEATURE_SMS === "true";
   }
   getTemplates() {
-    return SMS_TEMPLATES;
+    return SMS_TEMPLATES.map(({ envKey, ...template }) => ({
+      ...template,
+      message: process.env[envKey] || template.message
+    }));
+  }
+  renderTemplate(key, variables) {
+    const template = this.getTemplates().find((item) => item.key === key);
+    if (!template) throw new Error(`Unknown SMS template: ${key}`);
+    return template.message.replace(
+      /{{\s*([a-zA-Z0-9_]+)\s*}}/g,
+      (_match, name) => String(variables[name] ?? "")
+    );
   }
   async sendSms(_to, _message) {
     if (!this.isEnabled() || !this.provider) {
@@ -4009,15 +4020,41 @@ var SmsService = class {
 };
 var smsService = new SmsService();
 
+// src/services/smsNotificationService.ts
+async function sendRegistrationSms(event, input) {
+  if (!input.phone) return { success: false, status: "not_configured", error: "No primary phone number is available." };
+  const message = smsService.renderTemplate(event, {
+    fullName: input.fullName,
+    memberNo: input.memberNo
+  });
+  const result = await smsService.sendSms(input.phone, message);
+  try {
+    await dbOperations.createSmsLog({
+      memberId: input.memberId,
+      phone: input.phone,
+      message,
+      status: result.status,
+      providerMessageId: result.messageId,
+      error: result.error
+    });
+  } catch (error) {
+    console.error(`[SMS] Could not record ${event} notification:`, error);
+  }
+  if (result.status === "not_configured") {
+    console.info(`[SMS] ${event} for ${input.memberNo} recorded as not_configured; no message was sent.`);
+  }
+  return result;
+}
+
 // src/services/exportService.ts
 var import_exceljs = __toESM(require("exceljs"), 1);
 var import_pdfkit = __toESM(require("pdfkit"), 1);
 var ExportService = class {
   async exportMembersToExcel(members) {
     const workbook = new import_exceljs.default.Workbook();
-    workbook.creator = "OPHEA System";
+    workbook.creator = "OHPEA System";
     workbook.created = /* @__PURE__ */ new Date();
-    const sheet = workbook.addWorksheet("OPHEA Members");
+    const sheet = workbook.addWorksheet("OHPEA Members");
     sheet.columns = [
       { header: "Member No", key: "memberNo", width: 18 },
       { header: "Full Name", key: "fullName", width: 28 },
@@ -4055,7 +4092,7 @@ var ExportService = class {
   }
   async exportPaymentsToExcel(payments) {
     const workbook = new import_exceljs.default.Workbook();
-    workbook.creator = "OPHEA Finance";
+    workbook.creator = "OHPEA Finance";
     workbook.created = /* @__PURE__ */ new Date();
     const sheet = workbook.addWorksheet("Contributions");
     sheet.columns = [
@@ -4104,7 +4141,7 @@ var ExportService = class {
       doc.on("data", (chunk) => buffers.push(chunk));
       doc.on("end", () => resolve(Buffer.concat(buffers)));
       doc.on("error", reject);
-      doc.fontSize(16).text("Oromia Hospitality & Tourism Professionals Association (OPHEA)", { align: "center" });
+      doc.fontSize(16).text("Oromia Hospitality & Tourism Professionals Association (OHPEA)", { align: "center" });
       doc.fontSize(12).text("Official Member Register", { align: "center" });
       doc.moveDown();
       doc.fontSize(9).text(`Generated: ${(/* @__PURE__ */ new Date()).toISOString()}`, { align: "right" });
@@ -4135,7 +4172,7 @@ var ExportService = class {
       doc.on("error", reject);
       doc.rect(20, 20, 555, 380).lineWidth(2).strokeColor("#166534").stroke();
       doc.fontSize(14).fillColor("#166534").text("OROMIA HOSPITALITY & TOURISM PROFESSIONALS ASSOCIATION", 40, 40, { align: "center" });
-      doc.fontSize(10).fillColor("#444444").text("Waldaa Ogeeyyii Keessummeessuu fi Tuuriizimii Oromiyaa (OPHEA)", { align: "center" });
+      doc.fontSize(10).fillColor("#444444").text("Waldaa Ogeeyyii Keessummeessuu fi Tuuriizimii Oromiyaa (OHPEA)", { align: "center" });
       doc.fontSize(12).fillColor("#000000").text("OFFICIAL CONTRIBUTION RECEIPT", { align: "center", underline: true });
       doc.moveDown();
       doc.fontSize(10);
@@ -4151,9 +4188,9 @@ var ExportService = class {
       doc.rect(50, 230, 495, 45).fillColor("#f0fdf4").fill().strokeColor("#166534").stroke();
       doc.fontSize(14).fillColor("#166534").text(`AMOUNT RECEIVED: ${Number(payment.amountEtb).toLocaleString()} ETB`, 60, 245, { align: "center" });
       doc.fontSize(9).fillColor("#444444");
-      doc.text("Issued by OPHEA Finance Administration", 50, 310);
+      doc.text("Issued by OHPEA Finance Administration", 50, 310);
       doc.text("Authorized Signature & Seal: ___________________", 320, 310);
-      doc.fontSize(8).text("This is an official computer-generated receipt from the OPHEA Management System.", 50, 350, { align: "center" });
+      doc.fontSize(8).text("This is an official computer-generated receipt from the OHPEA Management System.", 50, 350, { align: "center" });
       doc.end();
     });
   }
@@ -5151,11 +5188,21 @@ apiRouter.post("/admin/members/:id/approve", adminAuthChain, requirePermission("
   const member = await dbOperations.getMemberById(req.params.id);
   if (!member) return res.status(404).json({ success: false, error: "Member not found" });
   if (outsideRegion(req, member)) return res.status(403).json({ success: false, error: "Forbidden" });
+  const wasAlreadyApproved = String(member.registrationStatus || "").toLowerCase() === "approved";
   const approved = await dbOperations.approveMember(req.params.id, req.admin.fullName);
   await dbOperations.createAuditLog({ adminId: req.admin?.id, action: "member.approve", entity: "members", entityId: req.params.id, ip: req.ip });
   emailService.sendApprovalEmail(approved.email, approved.fullName, approved.memberNo, approved.preferredLanguage);
-  if (process.env.FEATURE_SMS === "true") {
-    await dispatchSmsAndLog(approved.phone, `OPHEA: Congratulations ${approved.fullName}! Your membership application (#${approved.memberNo}) is approved.`, approved.id);
+  if (!wasAlreadyApproved) {
+    try {
+      await sendRegistrationSms("registration_approved", {
+        memberId: approved.id,
+        memberNo: approved.memberNo,
+        fullName: approved.fullName,
+        phone: approved.phone
+      });
+    } catch (smsError) {
+      console.error("[SMS] Registration-approved notification failed:", smsError);
+    }
   }
   return res.json({ success: true, data: await memberDetail(req.params.id, getLang(req)) });
 });
@@ -5343,7 +5390,7 @@ apiRouter.post("/admin/payments/reminders", adminAuthChain, requirePermission("s
   let queued = 0;
   for (const m of unpaid) {
     try {
-      const delivery = await dispatchSmsAndLog(m.phone, `OPHEA: Dear ${m.fullName}, your ${period} contribution is due. Please pay at your earliest convenience. Thank you.`, m.id);
+      const delivery = await dispatchSmsAndLog(m.phone, `OHPEA: Dear ${m.fullName}, your ${period} contribution is due. Please pay at your earliest convenience. Thank you.`, m.id);
       if (delivery.success) queued++;
     } catch {
     }
@@ -5395,7 +5442,7 @@ apiRouter.post("/admin/payments", adminAuthChain, requirePermission("payments.re
   });
   emailService.sendReceiptEmail(member.email, member.fullName, payment.receiptNo, payment.amountEtb, payment.period);
   if (process.env.FEATURE_SMS === "true") {
-    await dispatchSmsAndLog(member.phone, `OPHEA: Received ${payment.amountEtb} ETB contribution from ${member.fullName}. Receipt #${payment.receiptNo}. Thank you!`, member.id);
+    await dispatchSmsAndLog(member.phone, `OHPEA: Received ${payment.amountEtb} ETB contribution from ${member.fullName}. Receipt #${payment.receiptNo}. Thank you!`, member.id);
   }
   const full = await dbOperations.getPaymentById(payment.id);
   return res.status(201).json({ success: true, data: toPaymentDto(full, getLang(req)) });
@@ -5664,7 +5711,7 @@ async function sendRegistrationOtp(phone) {
       [phone, codeHash, expiresAt]
     );
   }
-  const msg = `OPHEA: Your public registration verification code is ${code}. It expires in 5 minutes.`;
+  const msg = `OHPEA: Your public registration verification code is ${code}. It expires in 5 minutes.`;
   const delivery = await smsService.sendSms(phone, msg);
   if (!delivery.success) return { success: false, error: delivery.error || "Unable to send verification code" };
   return {
@@ -5719,7 +5766,7 @@ async function getPublicSiteSettings() {
   const mapLink = /^https?:\/\//i.test(coords) ? coords : coords ? `https://www.google.com/maps?q=${encodeURIComponent(coords)}` : "";
   return {
     orgName: i18n(branding.orgName, branding.orgNameOm),
-    shortName: "OPHEA",
+    shortName: "OHPEA",
     tagline: i18n(branding.tagline),
     mission: i18n(branding.mission),
     vision: i18n(branding.vision),
@@ -6053,23 +6100,32 @@ publicRouter.post("/registrations", (req, res, next) => {
       if (req.body.gender && typeof req.body.gender === "string") {
         req.body.gender = req.body.gender.toLowerCase();
       }
-      const validation = validateRegistrationInput(req.body, idDocFile, extraDocs);
-      if (!validation.isValid) {
-        discardUploads();
-        return fail2(res, "Validation failed", 400, validation.fields);
-      }
       if (typeof req.body.officialFormData === "string") {
         try {
           const parsed = JSON.parse(req.body.officialFormData);
-          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-            req.body.officialFormData = parsed;
-          }
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Expected an object");
+          req.body = { ...parsed, ...req.body, officialFormData: parsed };
         } catch {
           discardUploads();
           return fail2(res, "officialFormData must contain valid JSON", 400);
         }
       }
+      const validation = validateRegistrationInput(req.body, idDocFile, extraDocs);
+      if (!validation.isValid) {
+        discardUploads();
+        return fail2(res, "Validation failed", 400, validation.fields);
+      }
       const member = await processRegistrationFilesAndSave(req.body, idDocFile, extraDocs);
+      try {
+        await sendRegistrationSms("registration_received", {
+          memberId: member.memberId,
+          memberNo: member.memberNo,
+          fullName: String(req.body.fullName || "").trim(),
+          phone: String(req.body.phone || "").trim()
+        });
+      } catch (smsError) {
+        console.error("[SMS] Registration-received notification failed:", smsError);
+      }
       return res.status(201).json({
         success: true,
         data: {
@@ -6457,7 +6513,7 @@ var openApiSpec = {
               id: { type: "string", example: "9a21b4fe-..." },
               username: { type: "string", example: "superadmin" },
               email: { type: "string", example: "admin@ophea.org" },
-              fullName: { type: "string", example: "OPHEA Central Administrator" },
+              fullName: { type: "string", example: "OHPEA Central Administrator" },
               role: { type: "string", enum: ["SuperAdmin", "RegionalAdmin", "Finance", "Editor"], example: "SuperAdmin" },
               permissions: { type: "array", items: { type: "string" } },
               regionId: { type: "string", nullable: true },
@@ -6522,7 +6578,7 @@ var openApiSpec = {
         required: ["name", "message"],
         properties: {
           name: { type: "string", example: "Annual General Meeting Invitation" },
-          message: { type: "string", example: "Dear {{fullName}}, your OPHEA member number is {{memberNo}}. Please attend the upcoming summit." },
+          message: { type: "string", example: "Dear {{fullName}}, your OHPEA member number is {{memberNo}}. Please attend the upcoming summit." },
           audienceFilter: {
             type: "object",
             properties: {

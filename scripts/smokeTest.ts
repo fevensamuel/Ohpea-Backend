@@ -1,5 +1,5 @@
 /**
- * OPHEA API Smoke Test Script
+ * OHPEA API Smoke Test Script
  * Tests Health, Login, Public Lookups/Stats, Registration, Admin Member Management, and Swagger.
  */
 
@@ -8,7 +8,7 @@ import 'dotenv/config';
 const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
 async function runSmokeTests() {
-  console.log(`[SmokeTest] Starting OPHEA API smoke tests against ${BASE_URL}...\n`);
+  console.log(`[SmokeTest] Starting OHPEA API smoke tests against ${BASE_URL}...\n`);
   let passed = 0;
   let failed = 0;
 

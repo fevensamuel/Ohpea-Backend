@@ -1,6 +1,6 @@
-# OPHEA REST API Backend & Member Management System
+# OHPEA REST API Backend & Member Management System
 
-Backend REST API for the **Oromia Hospitality & Tourism Professionals Association (OPHEA)**.
+Backend REST API for the **Oromia Hospitality & Tourism Professionals Association (OHPEA)**.
 The system replaces manual, unorganized records with a secure database serving two client fronts:
 1. Public association website (information, programs, announcements, member registration)
 2. Admin management portal (member verification, approvals/rejections, contribution tracking, statistics, SMS campaigns, content management)
@@ -73,7 +73,7 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=no-reply@ophea.org
 SMTP_PASS=
-SMTP_FROM="OPHEA <no-reply@ophea.org>"
+SMTP_FROM="OHPEA <no-reply@ophea.org>"
 SMS_PROVIDER=none
 FEATURE_SMS=false
 OTP_TTL_MINUTES=10
@@ -183,3 +183,15 @@ curl -X POST http://localhost:3000/api/admin/payments \
 
 ### SMS provider setup
 SMS campaigns, templates, status and delivery logs are available, but no provider is selected by default. Set up a purchased provider adapter before enabling FEATURE_SMS. Until then, outgoing SMS is disabled and the API reports that no provider is configured.
+
+
+## Registration lifecycle SMS notifications
+
+The API prepares two transactional SMS notifications:
+
+- `registration_received`: after a public registration is successfully saved, sent to the applicant's primary phone number and addressed using their full name.
+- `registration_approved`: when an administrator first changes a pending registration to approved. Repeated approval requests do not send another approval SMS.
+
+Templates are listed by `GET /admin/sms/templates`. Their default wording is in `src/services/smsService.ts`; optional `.env` overrides are `SMS_TEMPLATE_REGISTRATION_RECEIVED` and `SMS_TEMPLATE_REGISTRATION_APPROVED`. Supported placeholders are `{{fullName}}` and `{{memberNo}}`.
+
+No SMS provider is selected or included. Keep `SMS_PROVIDER=none` and `FEATURE_SMS=false` until OHPEA purchases and configures a provider adapter. In that state the application records each notification in SMS logs as `not_configured`; it does not simulate sending or claim delivery. After a provider is configured, set `FEATURE_SMS=true`.

@@ -2,7 +2,7 @@
  * Admin DTO mappers.
  *
  * The database stores snake_case columns and JSONB translations. The admin portal
- * (Ophea-Admin/src/types/api.ts) expects flat, display-ready objects. Every admin
+ * (Ohpea-Admin/src/types/api.ts) expects flat, display-ready objects. Every admin
  * route returns data through these mappers so both sides always agree.
  *
  * All mappers expect rows that already went through mapRow() (camelCase keys).

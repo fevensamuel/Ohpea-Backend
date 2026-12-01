@@ -620,7 +620,7 @@ async function seedInitialData(pool: any): Promise<void> {
         'superadmin',
         adminEmail,
         passwordHash,
-        'OPHEA Central Administrator',
+        'OHPEA Central Administrator',
         'SuperAdmin',
         superAdminPermissions,
         true,
@@ -763,9 +763,9 @@ async function seedInitialData(pool: any): Promise<void> {
         'obj-general',
         'general',
         JSON.stringify({
-          en: 'General Objective of OPHEA',
-          om: 'Kaayyoo Waliigalaa OPHEA',
-          am: 'የOPHEA አጠቃላይ ዓላማ',
+          en: 'General Objective of OHPEA',
+          om: 'Kaayyoo Waliigalaa OHPEA',
+          am: 'የOHPEA አጠቃላይ ዓላማ',
         }),
         JSON.stringify({
           en: 'To promote the development, professionalism, quality, and competitiveness of the hospitality and tourism industry in Oromia by strengthening cooperation among hospitality professionals, improving service standards, and supporting sustainable tourism development.',
@@ -1096,10 +1096,10 @@ export const dbOperations = {
     const currentYear = new Date().getFullYear();
     const res = await query(
       "SELECT count(*) as count FROM members WHERE member_no LIKE $1",
-      [`OPHEA-${currentYear}-%`]
+      [`OHPEA-${currentYear}-%`]
     );
     const nextSeq = parseInt(res.rows[0].count, 10) + 1;
-    return `OPHEA-${currentYear}-${String(nextSeq).padStart(5, '0')}`;
+    return `OHPEA-${currentYear}-${String(nextSeq).padStart(5, '0')}`;
   },
 
   async getNextReceiptNumber(): Promise<string> {

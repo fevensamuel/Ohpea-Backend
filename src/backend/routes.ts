@@ -1,5 +1,5 @@
 /**
- * OPHEA REST API Routes
+ * OHPEA REST API Routes
  * Implements Auth, Public, Admin Member Management, Payments, Content CMS, SMS, and Dashboard endpoints.
  */
 
@@ -33,6 +33,7 @@ import { query, mapRow, dbOperations, hashIdNumber } from './database.js';
 import { statsService } from '../services/statsService.js';
 import { emailService } from '../services/emailService.js';
 import { smsService } from '../services/smsService.js';
+import { sendRegistrationSms } from '../services/smsNotificationService.js';
 import { otpService } from '../services/otpService.js';
 import { exportService } from '../services/exportService.js';
 import { smsCampaignService } from '../services/smsCampaignService.js';
@@ -629,12 +630,23 @@ apiRouter.post('/admin/members/:id/approve', adminAuthChain, requirePermission('
   if (!member) return res.status(404).json({ success: false, error: 'Member not found' });
   if (outsideRegion(req, member)) return res.status(403).json({ success: false, error: 'Forbidden' });
 
+  const wasAlreadyApproved = String(member.registrationStatus || '').toLowerCase() === 'approved';
   const approved = await dbOperations.approveMember(req.params.id, req.admin!.fullName);
   await dbOperations.createAuditLog({ adminId: req.admin?.id, action: 'member.approve', entity: 'members', entityId: req.params.id, ip: req.ip });
 
   emailService.sendApprovalEmail(approved.email, approved.fullName, approved.memberNo, approved.preferredLanguage);
-  if (process.env.FEATURE_SMS === 'true') {
-    await dispatchSmsAndLog(approved.phone, `OPHEA: Congratulations ${approved.fullName}! Your membership application (#${approved.memberNo}) is approved.`, approved.id);
+  // Send the approval notification only on the first transition to approved.
+  if (!wasAlreadyApproved) {
+    try {
+      await sendRegistrationSms('registration_approved', {
+        memberId: approved.id,
+        memberNo: approved.memberNo,
+        fullName: approved.fullName,
+        phone: approved.phone,
+      });
+    } catch (smsError) {
+      console.error('[SMS] Registration-approved notification failed:', smsError);
+    }
   }
   return res.json({ success: true, data: await memberDetail(req.params.id, getLang(req)) });
 });
@@ -865,7 +877,7 @@ apiRouter.post('/admin/payments/reminders', adminAuthChain, requirePermission('s
   let queued = 0;
   for (const m of unpaid) {
     try {
-      const delivery = await dispatchSmsAndLog(m.phone, `OPHEA: Dear ${m.fullName}, your ${period} contribution is due. Please pay at your earliest convenience. Thank you.`, m.id);
+      const delivery = await dispatchSmsAndLog(m.phone, `OHPEA: Dear ${m.fullName}, your ${period} contribution is due. Please pay at your earliest convenience. Thank you.`, m.id);
       if (delivery.success) queued++;
     } catch {
       /* continue with remaining members */
@@ -924,7 +936,7 @@ apiRouter.post('/admin/payments', adminAuthChain, requirePermission('payments.re
 
   emailService.sendReceiptEmail(member.email, member.fullName, payment.receiptNo, payment.amountEtb, payment.period);
   if (process.env.FEATURE_SMS === 'true') {
-    await dispatchSmsAndLog(member.phone, `OPHEA: Received ${payment.amountEtb} ETB contribution from ${member.fullName}. Receipt #${payment.receiptNo}. Thank you!`, member.id);
+    await dispatchSmsAndLog(member.phone, `OHPEA: Received ${payment.amountEtb} ETB contribution from ${member.fullName}. Receipt #${payment.receiptNo}. Thank you!`, member.id);
   }
 
   const full = await dbOperations.getPaymentById(payment.id);

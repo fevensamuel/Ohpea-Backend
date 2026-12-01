@@ -1,5 +1,5 @@
 /**
- * OPHEA API Shared TypeScript Types and Interfaces
+ * OHPEA API Shared TypeScript Types and Interfaces
  */
 
 export type SupportedLanguage = 'en' | 'om' | 'am' | 'ar' | 'fr';
