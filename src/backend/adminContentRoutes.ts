@@ -712,32 +712,6 @@ adminContentRouter.delete('/admin/subscribers/:id', auth, requirePermission('sub
 });
 
 /* ================================================================== */
-/* SMS campaigns & logs (send + balance stay in routes.ts)             */
-/* ================================================================== */
-
-adminContentRouter.get('/admin/sms/campaigns', auth, requirePermission('sms'), async (req: Request, res: Response) => {
-  const { page, pageSize, offset } = pageParams(req);
-  const total = parseInt((await query('SELECT COUNT(*) AS total FROM sms_campaigns')).rows[0].total, 10) || 0;
-  const rows = await query('SELECT * FROM sms_campaigns ORDER BY created_at DESC LIMIT $1 OFFSET $2', [pageSize, offset]);
-  return res.json({ success: true, data: rows.rows.map(mapRow).map(toSmsCampaignDto), meta: makeMeta(page, pageSize, total) });
-});
-
-adminContentRouter.get('/admin/sms/logs', auth, requirePermission('sms'), async (req: Request, res: Response) => {
-  const { page, pageSize, offset } = pageParams(req);
-  const status = str(req.query.status);
-  const where = status ? 'WHERE l.status = $1' : '';
-  const values = status ? [status] : [];
-  const total = parseInt((await query(`SELECT COUNT(*) AS total FROM sms_logs l ${where}`, values)).rows[0].total, 10) || 0;
-  const rows = await query(
-    `SELECT l.*, m.full_name AS member_name FROM sms_logs l
-     LEFT JOIN members m ON l.member_id = m.id
-     ${where} ORDER BY l.sent_at DESC LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-    [...values, pageSize, offset]
-  );
-  return res.json({ success: true, data: rows.rows.map(mapRow).map(toSmsLogDto), meta: makeMeta(page, pageSize, total) });
-});
-
-/* ================================================================== */
 /* Permissions, users, audit logs                                      */
 /* ================================================================== */
 
@@ -752,7 +726,7 @@ export const PERMISSION_OPTIONS = [
   { key: 'payments.void', label: 'Void Payments' },
   { key: 'contributions.dashboard', label: 'View Contribution Charts' },
   { key: 'announcements', label: 'Manage Announcements & Vacancies' },
-  { key: 'programs', label: 'Manage Programs & Objectives' },
+  { key: 'programs', label: 'Manage Association Programs' },
   { key: 'partners', label: 'Manage Partners' },
   { key: 'activities', label: 'Manage Activities' },
   { key: 'sms', label: 'Send SMS & Campaigns' },

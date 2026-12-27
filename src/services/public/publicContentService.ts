@@ -2,34 +2,28 @@ import { query } from '../../backend/database.js';
 import { readSetting } from '../../backend/adminContentRoutes.js';
 
 export async function getPublicSiteSettings() {
-  const [branding, contact, socials] = await Promise.all([readSetting('branding'), readSetting('contact'), readSetting('socials')]);
-  const i18n = (en: string, om = '') => ({ en, om, am: '' });
-  const socialLinks = Array.isArray(socials) ? socials.filter((item: any) => item.enabled && /^https?:\/\//i.test(item.url || '')).sort((a: any,b: any) => a.sortOrder - b.sortOrder) : Object.entries(socials).filter(([, v]) => typeof v === 'string' && v.trim() !== '').map(([platform,url]) => ({ id: platform, platform, label: platform, url, enabled: true }));
-  const socialMap = Object.fromEntries(socialLinks.map((item: any) => [item.platform, item.url]));
-  const phones = [contact.phonePrimary, contact.phoneSecondary, branding.supportPhone].filter((p: string, i: number, a: string[]) => p && a.indexOf(p) === i);
-  const emails = [contact.emailGeneral, contact.emailSupport, branding.supportEmail].filter((e: string, i: number, a: string[]) => e && a.indexOf(e) === i);
+  // Only operational contact details and social links are Admin-managed public settings.
+  // Branding, navigation, page layout, mission, vision and objectives remain source-controlled.
+  const [contact, socials] = await Promise.all([readSetting('contact'), readSetting('socials')]);
+  const socialLinks = Array.isArray(socials)
+    ? socials.filter((item: any) => item.enabled && /^https?:\/\//i.test(item.url || '')).sort((a: any, b: any) => a.sortOrder - b.sortOrder)
+    : [];
+  const phones = [contact.phonePrimary, contact.phoneSecondary].filter((p: string, i: number, a: string[]) => p && a.indexOf(p) === i);
+  const emails = [contact.emailGeneral, contact.emailSupport].filter((e: string, i: number, a: string[]) => e && a.indexOf(e) === i);
   const coords = String(contact.mapCoordinates || '').trim();
   const mapLink = /^https?:\/\//i.test(coords) ? coords : coords ? `https://www.google.com/maps?q=${encodeURIComponent(coords)}` : '';
 
   return {
-    orgName: i18n(branding.orgName, branding.orgNameOm),
-    shortName: 'OHPEA',
-    tagline: i18n(branding.tagline),
-    mission: i18n(branding.mission),
-    vision: i18n(branding.vision),
-    logoUrl: '',
     contactPhones: phones,
     contactEmails: emails,
-    address: i18n(contact.address),
+    address: contact.address || '',
     mapLink,
-    workingHours: contact.workingHours,
+    workingHours: contact.workingHours || '',
     socialLinks,
     socials: socialLinks,
-    social: socialMap,
-    // convenience aliases (empty when not configured; nothing is invented)
-    name: branding.orgName,
-    email: emails[0] || '',
+    social: Object.fromEntries(socialLinks.map((item: any) => [item.platform, item.url])),
     phone: phones[0] || '',
+    email: emails[0] || '',
     hotlines: phones,
   };
 }

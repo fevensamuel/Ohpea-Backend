@@ -93,6 +93,12 @@ const otpRouteLimiter = rateLimit({
 
 publicRouter.use(globalPublicLimiter);
 
+// CMS content should reflect the latest Admin save/publish state on the next public request.
+publicRouter.use((req: Request, res: Response, next: NextFunction) => {
+  if (req.method === 'GET') res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  next();
+});
+
 /* 2.1 GET /api/public/site-settings */
 publicRouter.get('/site-settings', async (req: Request, res: Response) => {
   try {

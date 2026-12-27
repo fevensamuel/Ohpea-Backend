@@ -2784,32 +2784,6 @@ function toSubscriberDto(row) {
     subscribedAt: iso(row.createdAt) || ""
   };
 }
-function toSmsCampaignDto(row) {
-  const totals = parseJson(row.totals, {});
-  return {
-    id: row.id,
-    name: row.name,
-    message: row.message,
-    audienceFilter: parseJson(row.audienceFilter, {}),
-    recipientCount: Number(totals.targetCount ?? 0),
-    sentCount: Number(totals.sentCount ?? 0),
-    failedCount: Number(totals.failedCount ?? 0),
-    status: row.status,
-    createdAt: iso(row.createdAt) || ""
-  };
-}
-function toSmsLogDto(row) {
-  const status = ["delivered", "sent", "failed", "not_configured", "queued"].includes(row.status) ? row.status : "unknown";
-  return {
-    id: row.id,
-    recipientPhone: row.phone,
-    recipientName: row.memberName || void 0,
-    message: row.message,
-    status,
-    errorMessage: row.error || void 0,
-    sentAt: iso(row.sentAt) || ""
-  };
-}
 function summariseAuditDetails(row) {
   const after = parseJson(row.after, null);
   const before = parseJson(row.before, null);
@@ -3402,26 +3376,6 @@ adminContentRouter.delete("/admin/subscribers/:id", auth, requirePermission("sub
   await audit(req, "subscriber.delete", "newsletter_subscribers", req.params.id);
   return res.json({ success: true, data: { success: true } });
 });
-adminContentRouter.get("/admin/sms/campaigns", auth, requirePermission("sms"), async (req, res) => {
-  const { page, pageSize, offset } = pageParams(req);
-  const total = parseInt((await query("SELECT COUNT(*) AS total FROM sms_campaigns")).rows[0].total, 10) || 0;
-  const rows = await query("SELECT * FROM sms_campaigns ORDER BY created_at DESC LIMIT $1 OFFSET $2", [pageSize, offset]);
-  return res.json({ success: true, data: rows.rows.map(mapRow).map(toSmsCampaignDto), meta: makeMeta(page, pageSize, total) });
-});
-adminContentRouter.get("/admin/sms/logs", auth, requirePermission("sms"), async (req, res) => {
-  const { page, pageSize, offset } = pageParams(req);
-  const status = str(req.query.status);
-  const where = status ? "WHERE l.status = $1" : "";
-  const values = status ? [status] : [];
-  const total = parseInt((await query(`SELECT COUNT(*) AS total FROM sms_logs l ${where}`, values)).rows[0].total, 10) || 0;
-  const rows = await query(
-    `SELECT l.*, m.full_name AS member_name FROM sms_logs l
-     LEFT JOIN members m ON l.member_id = m.id
-     ${where} ORDER BY l.sent_at DESC LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
-    [...values, pageSize, offset]
-  );
-  return res.json({ success: true, data: rows.rows.map(mapRow).map(toSmsLogDto), meta: makeMeta(page, pageSize, total) });
-});
 var PERMISSION_OPTIONS = [
   { key: "dashboard", label: "View Dashboard & Analytics" },
   { key: "members", label: "View Members Register" },
@@ -3433,7 +3387,7 @@ var PERMISSION_OPTIONS = [
   { key: "payments.void", label: "Void Payments" },
   { key: "contributions.dashboard", label: "View Contribution Charts" },
   { key: "announcements", label: "Manage Announcements & Vacancies" },
-  { key: "programs", label: "Manage Programs & Objectives" },
+  { key: "programs", label: "Manage Association Programs" },
   { key: "partners", label: "Manage Partners" },
   { key: "activities", label: "Manage Activities" },
   { key: "sms", label: "Send SMS & Campaigns" },
@@ -5784,33 +5738,23 @@ async function verifyRegistrationOtp(phone, code) {
 
 // src/services/public/publicContentService.ts
 async function getPublicSiteSettings() {
-  const [branding, contact, socials] = await Promise.all([readSetting("branding"), readSetting("contact"), readSetting("socials")]);
-  const i18n = (en, om = "") => ({ en, om, am: "" });
-  const socialLinks = Array.isArray(socials) ? socials.filter((item) => item.enabled && /^https?:\/\//i.test(item.url || "")).sort((a, b) => a.sortOrder - b.sortOrder) : Object.entries(socials).filter(([, v]) => typeof v === "string" && v.trim() !== "").map(([platform, url]) => ({ id: platform, platform, label: platform, url, enabled: true }));
-  const socialMap = Object.fromEntries(socialLinks.map((item) => [item.platform, item.url]));
-  const phones = [contact.phonePrimary, contact.phoneSecondary, branding.supportPhone].filter((p, i, a) => p && a.indexOf(p) === i);
-  const emails = [contact.emailGeneral, contact.emailSupport, branding.supportEmail].filter((e, i, a) => e && a.indexOf(e) === i);
+  const [contact, socials] = await Promise.all([readSetting("contact"), readSetting("socials")]);
+  const socialLinks = Array.isArray(socials) ? socials.filter((item) => item.enabled && /^https?:\/\//i.test(item.url || "")).sort((a, b) => a.sortOrder - b.sortOrder) : [];
+  const phones = [contact.phonePrimary, contact.phoneSecondary].filter((p, i, a) => p && a.indexOf(p) === i);
+  const emails = [contact.emailGeneral, contact.emailSupport].filter((e, i, a) => e && a.indexOf(e) === i);
   const coords = String(contact.mapCoordinates || "").trim();
   const mapLink = /^https?:\/\//i.test(coords) ? coords : coords ? `https://www.google.com/maps?q=${encodeURIComponent(coords)}` : "";
   return {
-    orgName: i18n(branding.orgName, branding.orgNameOm),
-    shortName: "OHPEA",
-    tagline: i18n(branding.tagline),
-    mission: i18n(branding.mission),
-    vision: i18n(branding.vision),
-    logoUrl: "",
     contactPhones: phones,
     contactEmails: emails,
-    address: i18n(contact.address),
+    address: contact.address || "",
     mapLink,
-    workingHours: contact.workingHours,
+    workingHours: contact.workingHours || "",
     socialLinks,
     socials: socialLinks,
-    social: socialMap,
-    // convenience aliases (empty when not configured; nothing is invented)
-    name: branding.orgName,
-    email: emails[0] || "",
+    social: Object.fromEntries(socialLinks.map((item) => [item.platform, item.url])),
     phone: phones[0] || "",
+    email: emails[0] || "",
     hotlines: phones
   };
 }
@@ -5915,6 +5859,10 @@ var otpRouteLimiter = (0, import_express_rate_limit.default)({
   message: { success: false, error: "Too many OTP requests from this IP. Please try again later." }
 });
 publicRouter.use(globalPublicLimiter);
+publicRouter.use((req, res, next) => {
+  if (req.method === "GET") res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+  next();
+});
 publicRouter.get("/site-settings", async (req, res) => {
   try {
     const data = await getPublicSiteSettings();
